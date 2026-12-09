@@ -12,23 +12,20 @@ It is aimed at people who can't code. Nothing is uploaded anywhere except direct
 
 **Start here: [the *editha* guides](https://montejo-kovacevich-lab.github.io/editha/)**. Plain-language instructions for what *editha* does and how to run each part: an [overview](https://montejo-kovacevich-lab.github.io/editha/), a [label finder guide](https://montejo-kovacevich-lab.github.io/editha/label-finder.html) and a [label reader guide](https://montejo-kovacevich-lab.github.io/editha/label-reader.html).
 
-## Repository layout
+## The pipeline
 
-| Folder | Step | What it is | Needs |
-|---|---|---|---|
-| [`label-finder-cropper-yolo/`](label-finder-cropper-yolo/) | 0 (optional) | Streamlit app: a YOLOv8 model finds labels (or any object) in an image and crops each to its own PNG. If the pretrained model misses things on a new collection, train a free model with a small number of annotated images. | Python 3.10+ (one-click installer for macOS and Windows) |
-| [`museum-label-reader/`](museum-label-reader/) | 1–3 | The museum label module: three single-file HTML apps that run entirely in the browser. | A browser and an OpenAI or Anthropic API key |
+*editha* is four steps. Each step has its own numbered folder, and each folder has a README with instructions.
 
-Modules for biodiversity archives and a more open-ended module are planned.
+| Step | Folder | What it does | In | Out | Needs |
+|---|---|---|---|---|---|
+| **0 · Find & crop** (optional) | [`0-find-and-crop-text/`](0-find-and-crop-text/) | A YOLOv8 model finds the text (labels, pages, or any object) in a photo and crops each to its own image. If the pretrained model misses things on a new collection, train a free model with a small number of annotated images. | specimen photos | label crops | Python 3.10+ (one-click installer for macOS and Windows) |
+| **1 · Transcribe** | [`1-transcribe/`](1-transcribe/) | A vision LLM reads each crop: the first reading (parse 1). | label crops | raw text CSV | A browser and an OpenAI or Anthropic API key |
+| **2 · Structure** | [`2-structure/`](2-structure/) | Sorts the raw text into Darwin Core fields. | raw text CSV | Darwin Core CSV | The same |
+| **3 · Check** | [`3-check/`](3-check/) | Flags doubtful records, re-reads them from the image (parses 2 and 3), and lets a human correct what is left. | Darwin Core CSV + crops | checked Darwin Core CSV | The same |
 
-### Pipeline (museum label module)
+Step 0 runs on your own computer. Only the label crops go to the API, directly from your browser to OpenAI or Anthropic. Skip step 0 if you already have images of individual labels, notebook pages or ledger scans.
 
-0. **Find and crop labels** (`label-finder-cropper-yolo`): only for photos of whole specimens. Skip it if you already have images of individual labels, notebook pages or ledger scans.
-1. **Transcribe** (`museum-label-reader/1-transcribe-ocr-V.3.0.html`, "Museum label OCR"): label images in, diplomatic transcription CSV out.
-2. **Structure** (`museum-label-reader/2-data-structuring-V.3.0.html`, "Museum label structuring"): Step 1 CSV in, Darwin Core (GBIF-ready) columns out.
-3. **Check and rerun** (`museum-label-reader/3-manual-checks-reruns-V.4.0.html`, "Multi-parsing and manual corrections"): manual review, re-reads from the image, agreement/flip rates, corrected CSV.
-
-See each folder's README for details.
+The pages for steps 1 to 3 in this version are tuned for **museum specimen labels**. Modules for biodiversity archives and a more open-ended module are planned.
 
 ## Getting data into GBIF
 

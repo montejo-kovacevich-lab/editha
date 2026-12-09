@@ -1,6 +1,6 @@
-# *editha* label finder and cropper (Step 0)
+# 0 · Find and crop text (*editha* label finder)
 
-Part of [*editha*](../README.md). Step-by-step instructions: [label finder guide](https://montejo-kovacevich-lab.github.io/editha/label-finder.html). This step is optional: you only need it if your images are photos of whole specimens and you want each label cropped to its own image. If you already have images of individual labels, notebook pages or ledger scans, skip to [`museum-label-reader`](../museum-label-reader/).
+Part of [*editha*](../README.md). Step-by-step instructions: [label finder guide](https://montejo-kovacevich-lab.github.io/editha/label-finder.html). This step is optional: you only need it if your images are photos of whole specimens and you want each label cropped to its own image. If you already have images of individual labels, notebook pages or ledger scans, skip to [`1-transcribe`](../1-transcribe/).
 
 This app lets you train a model to identify labels (or any other object) in images, and then crops the labels. 
 
@@ -38,7 +38,7 @@ the installer.
 [**Download the app (ZIP)**](https://github.com/montejo-kovacevich-lab/editha/archive/refs/heads/main.zip)
 
 Unzip it somewhere you'll find again, like your Desktop or Documents, and open
-the `label-finder-cropper-yolo` folder. You will see two folders,
+the `0-find-and-crop-text` folder. You will see two folders,
 `install_mac` and `install_windows`. Open the one for your computer. The files
 inside are numbered in the order to click them.
 
@@ -118,7 +118,7 @@ If you need it, download Python from https://www.python.org/downloads/
 
 ```bash
 git clone https://github.com/montejo-kovacevich-lab/editha
-cd editha/label-finder-cropper-yolo/app
+cd editha/0-find-and-crop-text/app
 ```
 
 ### 3. Install requirements
@@ -140,7 +140,7 @@ python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
 
 ### 5. Run the app
 
-Make sure you are inside the `editha/label-finder-cropper-yolo/app` directory, then:
+Make sure you are inside the `editha/0-find-and-crop-text/app` directory, then:
 
 ```bash
 python -m streamlit run app.py
@@ -164,8 +164,8 @@ The app opens in your browser. Choose a step from the sidebar.
 
 - **A folder of images.** They stay where they are; the app only ever copies them.
 - **Nothing else.** This step needs no API key. Reading the text in the cropped images is done by the apps in
-  [`museum-label-reader`](../museum-label-reader/), which do need an OpenAI or
-  Anthropic API key.
+  [`1-transcribe`](../1-transcribe/), [`2-structure`](../2-structure/) and
+  [`3-check`](../3-check/), which do need an OpenAI or Anthropic API key.
 
 ---
 

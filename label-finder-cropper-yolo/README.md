@@ -199,6 +199,10 @@ Paste the full path to the folder holding your images and choose how many to bri
 in. That many are picked at random and **copied** into `data/01_train_val_subset`.
 Your originals are never changed.
 
+Importing again **replaces** what you imported before in this project: the old
+images, the boxes drawn on them and the training set built from them are removed,
+so Step 2 only shows the new images.
+
 Around 20–50 is a reasonable start. 20% are held back automatically so the app can
 check its own work. Use more if the objects you want to find are complex, or vary a
 lot between images.

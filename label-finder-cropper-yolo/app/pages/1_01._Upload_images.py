@@ -41,7 +41,8 @@ image_dir = browse_input(
 st.caption(
     "Accepted image types: **JPG, JPEG, PNG, TIF, TIFF** (capital letters are fine, "
     "for example `.JPG`). Only files directly inside this folder are used; "
-    "sub-folders and other file types are skipped."
+    "sub-folders and other file types are skipped. "
+    "Importing again **replaces** the images (and boxes) already imported in this project."
 )
 
 
@@ -87,6 +88,16 @@ if st.button("Import images"):
 
     selected = random.sample(image_files, n_images)
 
+    # Importing again replaces the earlier set: remove the images brought in before,
+    # the boxes drawn on them and the training set built from them, so Step 2 only
+    # shows the new images. Your original files are never touched.
+    for old in DATA_FOLDER.iterdir():
+        if old.is_file():
+            old.unlink()
+    (PROJECT_ROOT / "data" / "annotations.json").unlink(missing_ok=True)
+    shutil.rmtree(PROJECT_ROOT / "data" / "02_yolo_dataset", ignore_errors=True)
+    for key in ("annotations", "annotate_index", "annotate_rev", "annotate_current"):
+        st.session_state.pop(key, None)
 
     progress = st.progress(0)
 

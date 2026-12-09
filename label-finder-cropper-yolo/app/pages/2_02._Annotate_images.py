@@ -227,6 +227,19 @@ if isinstance(result, dict) and result.get("token") == token:
 
 # --- navigation and status --------------------------------------------------
 
+# Next is green (matching the boxes), Clear boxes is red.
+st.markdown(
+    """
+    <style>
+    .st-key-next_button button { background-color: #1f9d55; border-color: #1f9d55; color: #fff; }
+    .st-key-next_button button:hover:not(:disabled) { background-color: #178246; border-color: #178246; color: #fff; }
+    .st-key-clear_button button { background-color: #d93025; border-color: #d93025; color: #fff; }
+    .st-key-clear_button button:hover:not(:disabled) { background-color: #b9261d; border-color: #b9261d; color: #fff; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 nav_prev, nav_next, status_col, clear_col = st.columns([1, 1, 3, 1], vertical_alignment="center")
 with nav_prev:
     st.button(
@@ -236,7 +249,7 @@ with nav_prev:
 with nav_next:
     st.button(
         "Next ▶" if index < n_images - 1 else "Done ✓", width="stretch",
-        type="primary", on_click=go, args=(1, n_images),
+        type="primary", key="next_button", on_click=go, args=(1, n_images),
     )
 with status_col:
     if entry is None:
@@ -246,7 +259,7 @@ with status_col:
     else:
         st.caption("✓ Saved: nothing to find on this image")
 with clear_col:
-    if st.button("Clear boxes", width="stretch", disabled=not saved_boxes,
+    if st.button("Clear boxes", width="stretch", disabled=not saved_boxes, key="clear_button",
                  help="Remove every box on this image."):
         set_boxes(name, [], original_size)
         bump_rev(name)

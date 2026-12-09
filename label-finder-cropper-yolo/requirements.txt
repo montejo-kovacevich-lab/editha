@@ -3,3 +3,6 @@ ultralytics==8.4.90
 opencv-python
 streamlit-image-annotation==0.8.0
 pillow==12.3.0
+# Streamlit 1.59.0 accepts any starlette >= 0.40, but starlette 1.8 and newer make it
+# fail to serve images (Step 2 then shows an empty box), so keep it below 1.8.
+starlette<1.8

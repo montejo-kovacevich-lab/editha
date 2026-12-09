@@ -221,13 +221,18 @@ if result is not None:
     # presses Space. Convert display pixels back to original pixels.
     new_boxes = [[round(v * scale, 2) for v in item["bbox"]] for item in result]
     # tolerant comparison so float round-tripping cannot trigger endless reruns
-    if entry is None or [[round(float(v), 2) for v in b] for b in saved_boxes] != new_boxes:
+    changed = entry is None or [[round(float(v), 2) for v in b] for b in saved_boxes] != new_boxes
+    if changed:
         set_boxes(name, new_boxes, original_size)
     # Auto-advance: Complete saves and moves to the next image automatically.
-    # On the last image, just refresh the UI so the saved status updates.
     if index < n_images - 1:
         st.session_state.annotate_index = index + 1
-    st.rerun()
+        st.rerun()
+    elif changed:
+        # Last image: refresh once so the saved status updates. The component keeps
+        # returning its value on this image, so only rerun when something was just
+        # saved. An unconditional rerun here loops forever.
+        st.rerun()
 
 
 status_col, act1, act2 = st.columns([3, 1, 1])

@@ -28,7 +28,7 @@
   var ctx = canvas.getContext("2d");
   var hint = document.getElementById("hint");
 
-  var COLOR = "#e5322d";
+  var COLOR = "#1f9d55";
   var MIN = 6;          // smallest box edge in px
   var HANDLE = 5;       // half size of a resize handle
   var CLOSE = 18;       // size of the ✕ button
@@ -97,7 +97,7 @@
       var b = all[i], isSel = (i === sel && !(drag && drag.kind === "draw"));
       ctx.lineWidth = isSel ? lineWidth + 1 : lineWidth;
       ctx.strokeStyle = COLOR;
-      ctx.fillStyle = isSel ? "rgba(229,50,45,0.12)" : "rgba(229,50,45,0.05)";
+      ctx.fillStyle = isSel ? "rgba(31,157,85,0.14)" : "rgba(31,157,85,0.06)";
       ctx.fillRect(b.x, b.y, b.w, b.h);
       ctx.strokeRect(b.x, b.y, b.w, b.h);
     }

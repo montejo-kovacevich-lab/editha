@@ -226,7 +226,7 @@ and come back later.
 When every image is done, click **Build training set**. This writes the training
 files to `data/02_yolo_dataset` (80% to learn from, 20% kept back for checking).
 
-Then open **Check your boxes** and page through a few images. Every red box should
+Then open **Check your boxes** and page through a few images. Every green box should
 sit around an object. If not, fix the boxes above and build again.
 
 > If you change any boxes afterwards, **click Build training set again** —

@@ -194,7 +194,7 @@ def render_yolo_labels(image_path: Path, label_path: Path, max_side: int = 900):
             _, xc, yc, bw, bh = map(float, parts)
             x1, y1 = (xc - bw / 2) * W, (yc - bh / 2) * H
             x2, y2 = (xc + bw / 2) * W, (yc + bh / 2) * H
-            draw.rectangle([x1, y1, x2, y2], outline=(255, 0, 0), width=lw)
+            draw.rectangle([x1, y1, x2, y2], outline=(31, 157, 85), width=lw)
     scale = max(W, H) / max_side
     if scale > 1:
         img = img.resize((int(W / scale), int(H / scale)))

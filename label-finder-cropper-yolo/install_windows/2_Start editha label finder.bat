@@ -2,7 +2,8 @@
 rem Starts the editha label finder (Windows). Installs it first if that has not been done.
 
 setlocal
-cd /d "%~dp0"
+set "HERE=%~dp0"
+cd /d "%HERE%..\app"
 
 set "NEEDS_INSTALL="
 if not exist ".venv\Scripts\python.exe" set "NEEDS_INSTALL=1"
@@ -10,7 +11,7 @@ if not exist "yolov8s.pt" set "NEEDS_INSTALL=1"
 if defined NEEDS_INSTALL (
   echo First run: installing before starting...
   set "EDITHA_NO_PAUSE=1"
-  call "Install editha label finder.bat"
+  call "%HERE%1_Install editha label finder.bat"
   if errorlevel 1 (
     echo.
     pause

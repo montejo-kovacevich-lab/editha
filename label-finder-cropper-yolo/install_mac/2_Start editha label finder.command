@@ -1,11 +1,12 @@
 #!/bin/bash
 # Starts the editha label finder (macOS). Installs it first if that has not been done.
 
-cd "$(dirname "$0")" || exit 1
+HERE="$(cd "$(dirname "$0")" && pwd)"
+cd "$HERE/../app" || exit 1
 
 if [ ! -x .venv/bin/python ] || [ ! -f yolov8s.pt ]; then
   echo "First run: installing before starting..."
-  EDITHA_NO_PAUSE=1 bash "./Install editha label finder.command" || {
+  EDITHA_NO_PAUSE=1 bash "$HERE/1_Install editha label finder.command" || {
     echo
     read -n 1 -s -r -p "Press any key to close this window..."
     exit 1

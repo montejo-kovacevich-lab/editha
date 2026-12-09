@@ -69,11 +69,11 @@
   </li>
   <li>
     <h3>Download editha</h3>
-    <p><a href="https://github.com/montejo-kovacevich-lab/editha/archive/refs/heads/main.zip">Download the ZIP file</a>. Unzip it somewhere you will find again, like your Desktop or Documents. Open the folder <span class="f">label-finder-cropper-yolo</span>.</p>
+    <p><a href="https://github.com/montejo-kovacevich-lab/editha/archive/refs/heads/main.zip">Download the ZIP file</a>. Unzip it somewhere you will find again, like your Desktop or Documents. Open the folder <span class="f">label-finder-cropper-yolo</span>. Inside are two folders, <span class="f">install_mac</span> and <span class="f">install_windows</span>. Open the one for your computer. The files in it are numbered in the order to click them.</p>
   </li>
   <li>
-    <h3>Double-click the installer</h3>
-    <p><strong>Mac:</strong> <span class="f">Install editha label finder.command</span><br><strong>Windows:</strong> <span class="f">Install editha label finder.bat</span></p>
+    <h3>Double-click file 1, the installer</h3>
+    <p><strong>Mac:</strong> <span class="f">1_Install editha label finder.command</span><br><strong>Windows:</strong> <span class="f">1_Install editha label finder.bat</span></p>
     <p>A black window opens and sets everything up inside the app folder. It downloads about 2 GB and takes several minutes. When it says <em>Installation complete</em>, close the window.</p>
   </li>
 </ol>
@@ -95,7 +95,7 @@
 </div>
 
 <h2 id="use">Use it</h2>
-<p class="prose">To start the tool, double-click <span class="f">Start editha label finder.command</span> (Mac) or <span class="f">Start editha label finder.bat</span> (Windows). It opens in your web browser. A black window stays open behind it. <strong>Leave that window open</strong> while you work. Closing it stops the tool. When you are finished, close the browser tab and then the black window.</p>
+<p class="prose">To start the tool, double-click file 2, <span class="f">2_Start editha label finder.command</span> (Mac) or <span class="f">2_Start editha label finder.bat</span> (Windows). It opens in your web browser. A black window stays open behind it. <strong>Leave that window open</strong> while you work. Closing it stops the tool. When you are finished, close the browser tab and then the black window.</p>
 
 <div class="dbox prose"><span class="tag">Do this first</span>
   <h3>Create a project</h3>
@@ -108,7 +108,7 @@
 <ol class="steps">
   <li>
     <h3>Upload images <span class="j">(bring in a training set)</span></h3>
-    <p>Choose the folder with your photos, either by typing its location or with the <em>Browse…</em> button. The photos must be <strong>JPG, JPEG, PNG, TIF or TIFF</strong> files. Only files directly inside that folder are used, so sub-folders and other file types are skipped. Pick how many to bring in. That many are chosen at random and copied into the project. About 20 to 50 is a good start. Use more if the labels vary a lot or are complicated. About 20% are held back automatically so the tool can test itself <span class="j">(validation set)</span>.</p>
+    <p>Choose the folder with your photos, either by typing its location or with the <em>Browse…</em> button. The photos must be <strong>JPG, JPEG, PNG, TIF or TIFF</strong> files. Only files directly inside that folder are used, so sub-folders and other file types are skipped. Pick how many to bring in. That many are chosen at random and copied into the project. Importing again <strong>replaces</strong> the earlier set, along with any boxes you drew on it. About 20 to 50 is a good start. Use more if the labels vary a lot or are complicated. About 20% are held back automatically so the tool can test itself <span class="j">(validation set)</span>.</p>
   </li>
   <li>
     <h3>Annotate images <span class="j">(draw boxes)</span></h3>
@@ -116,9 +116,9 @@
     <ul>
       <li><strong>Draw:</strong> click and drag on an empty part of the image.</li>
       <li><strong>Move or resize:</strong> click a box, then drag it or its corner handles.</li>
-      <li><strong>Delete:</strong> switch <em>Mode</em> (right of the image) from <em>Transform</em> to <em>Del</em>, click the box, then switch back.</li>
-      <li>Click <em>Complete</em> to save each image. The status line turns green.</li>
-      <li>If an image has no labels, click <em>Complete</em> without drawing, or use <em>Nothing to find here</em>. These photos teach the tool what to ignore.</li>
+      <li><strong>Delete:</strong> click a box, then press <em>Delete</em> on your keyboard or click the <em>✕</em> in its corner. <em>Clear boxes</em> removes every box on the image.</li>
+      <li>When you are done with an image, click <em>Next</em>. There is no Save button, your boxes are saved automatically.</li>
+      <li>If an image has no labels, just click <em>Next</em> without drawing. These photos teach the tool what to ignore.</li>
     </ul>
     <p>Your boxes are saved as you go, so you can close the tool and come back. When every image is done, click <em>Build training set</em>. Then open <em>Check your boxes</em> and page through a few images. Every red box should sit around a label. If you change any boxes afterwards, click <em>Build training set</em> again, otherwise the next step learns from the old boxes.</p>
   </li>
@@ -148,7 +148,7 @@
 </div>
 
 <h2 id="files">Where your files go</h2>
-<p class="prose">Everything lives inside the app folder, under <span class="f">projects/&lt;your project&gt;/</span>:</p>
+<p class="prose">Everything lives inside the <span class="f">app</span> folder, under <span class="f">projects/&lt;your project&gt;/</span>:</p>
 <div class="tablewrap">
 <table>
   <thead><tr><th>Folder</th><th>What is in it</th></tr></thead>

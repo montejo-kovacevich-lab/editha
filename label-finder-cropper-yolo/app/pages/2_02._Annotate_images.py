@@ -1,15 +1,19 @@
 """Step 2 - Annotate labels directly in the app (no CVAT / Docker needed).
 
-Boxes are drawn with the ``streamlit-image-annotation`` component, stored per
-image in ``data/annotations.json`` (original-image pixel coordinates) and
-turned into a YOLO dataset with the "Build training dataset" button.
+Boxes are drawn with the small drawing component in ``backend/box_annotator``. They
+are saved as soon as they change, and again when the user clicks Next or Previous, so
+there is no separate Save button. They are stored per image in ``data/annotations.json``
+(original-image pixel coordinates) and turned into a YOLO dataset with the "Build
+training set" button.
+
+Clicking Next on an image without boxes saves it as "nothing to find here".
 """
 
 from pathlib import Path
 
 import streamlit as st
-from streamlit_image_annotation import detection
 
+from backend.box_annotator import box_annotator, image_to_data_url
 from backend.dataset import (
     build_yolo_dataset,
     list_images,
@@ -27,22 +31,22 @@ ORIGINAL_DIR = PROJECT_ROOT / "data" / "01_train_val_subset"
 ANNOTATIONS_FILE = PROJECT_ROOT / "data" / "annotations.json"
 DATASET_DIR = PROJECT_ROOT / "data" / "02_yolo_dataset"
 
-LABEL_LIST = ["label"]  # single class, id 0
-img_size = 700  # px; longest side of the image shown in the browser
+img_size = 800  # px; longest side of the image shown in the browser
 
 
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
 
-LOADER_VERSION = 2  # bump when load_rgb changes so cached (possibly rotated) images are dropped
+LOADER_VERSION = 3  # bump when load_rgb or this function changes so cached images are dropped
 
 
 @st.cache_resource(show_spinner="Loading image…", max_entries=40)
 def get_display_image(path_str: str, mtime: float, max_side: int, version: int = LOADER_VERSION):
     img = load_rgb(Path(path_str))
     display, scale = make_display_image(img, max_side)
-    return display, scale, img.size  # img.size == (width, height)
+    # img.size == (width, height)
+    return display, scale, img.size, image_to_data_url(display)
 
 
 def get_state():
@@ -53,7 +57,7 @@ def get_state():
         st.session_state.annotate_index = 0
     if "annotate_rev" not in st.session_state:
         # per-image revision counter: bumping it gives the component a fresh
-        # key so it forgets a stale value after we change boxes in Python
+        # key so it forgets its boxes after we change them in Python
         st.session_state.annotate_rev = {}
 
 
@@ -96,7 +100,32 @@ def bump_rev(name: str):
     st.session_state.annotate_rev[name] = st.session_state.annotate_rev.get(name, 0) + 1
 
 
+def component_key(name: str) -> str:
+    return f"annot::{name}::{st.session_state.annotate_rev.get(name, 0)}"
+
+
+def to_original(display_boxes: list, scale: float) -> list:
+    """Display pixels -> original pixels."""
+    return [[round(float(v) * scale, 2) for v in box] for box in display_boxes]
+
+
+def save_current_image():
+    """Save whatever is on the current image. Used by Next / Previous, so that
+    moving on is enough: boxes the drawing component last reported are kept, and an
+    image with no boxes at all is saved as "nothing to find here"."""
+    current_info = st.session_state.get("annotate_current")
+    if not current_info:
+        return
+    name = current_info["name"]
+    value = st.session_state.get(component_key(name))
+    if isinstance(value, dict) and value.get("token") == f"{name}:{st.session_state.annotate_rev.get(name, 0)}":
+        set_boxes(name, to_original(value["boxes"], current_info["scale"]), current_info["size"])
+    elif name not in st.session_state.annotations:
+        set_boxes(name, [], current_info["size"])
+
+
 def go(delta: int, n: int):
+    save_current_image()
     st.session_state.annotate_index = max(0, min(n - 1, st.session_state.annotate_index + delta))
 
 
@@ -106,8 +135,8 @@ def go(delta: int, n: int):
 
 st.title("Step 2 — Annotate")
 st.write(
-    "Draw a box around **every object** you want the app to find. Your boxes are "
-    "saved as you go, so you can close the app and come back later."
+    "Draw a box around **every object** you want the app to find. Your boxes are saved "
+    "automatically. When you are done with an image, click **Next**."
 )
 
 get_state()
@@ -151,46 +180,54 @@ with st.expander("How to annotate", expanded=done == 0):
     st.markdown(
         """
 - **Draw** a box: click and drag on an empty part of the image.
-- **Move or resize** a box: click it to select, then drag it or its corner handles.
-- **Delete** a box: switch **Mode** (right of the image) from *Transform* to *Del*, click the box,
-  then switch back to *Transform* to carry on drawing.
-- When the image is done, click **Complete**.
-  This saves your boxes — the status line below the image turns green.
+- **Move or resize** a box: click it to select it, then drag it, or drag one of its handles.
+- **Delete** a box: select it, then press **Delete** on your keyboard or click the **✕** in its corner.
+- When you are done with an image, click **Next**. Your boxes are saved automatically.
+- If an image has nothing to find, just click **Next** without drawing. That teaches the app what to ignore.
 - Once you have been through every image, click **Build training set** below.
 """
     )
 
-size_slider, null,nav_prev, nav_next = st.columns(4)
-
-
-### Image slider needs more testing, doesnt work properly yet
-# with size_slider:
-#     img_size= st.slider(
-#         "Change image display side:",
-#         min_value = 300,
-#         max_value = 1500,
-#         value=700,
-#         step=50,
-#         width= "stretch"
-#     )
-
-
 try:
-    display_img, scale, original_size = get_display_image(str(current), current.stat().st_mtime, img_size, LOADER_VERSION)
+    display_img, scale, original_size, data_url = get_display_image(
+        str(current), current.stat().st_mtime, img_size, LOADER_VERSION
+    )
 except Exception as error:
     st.error(f"Could not open `{name}`: {error}")
     st.stop()
 
+# What go() needs to know about the image on screen when the user clicks Next.
+st.session_state.annotate_current = {"name": name, "scale": scale, "size": original_size}
+
 entry = annotations.get(name)
 saved_boxes = entry["boxes"] if entry else []
-# original pixels -> display pixels for the component
-display_boxes = [[v / scale for v in box] for box in saved_boxes]
+display_boxes = [[v / scale for v in box] for box in saved_boxes]  # original px -> display px
+
+rev = st.session_state.annotate_rev.get(name, 0)
+token = f"{name}:{rev}"
+result = box_annotator(
+    data_url,
+    width=display_img.size[0],
+    height=display_img.size[1],
+    boxes=display_boxes,
+    token=token,
+    key=component_key(name),
+)
+
+# The component reports its boxes after every change. Save when they differ from what is stored.
+if isinstance(result, dict) and result.get("token") == token:
+    new_boxes = to_original(result["boxes"], scale)
+    # tolerant comparison so float round-tripping cannot cause needless saves
+    if entry is None or [[round(float(v), 2) for v in b] for b in saved_boxes] != new_boxes:
+        set_boxes(name, new_boxes, original_size)
+        entry = annotations[name]
+        saved_boxes = entry["boxes"]
+        done = sum(1 for p in images if p.name in annotations)
 
 
+# --- navigation and status --------------------------------------------------
 
-
-# --- navigation -------------------------------------------------------------
-
+nav_prev, nav_next, status_col, clear_col = st.columns([1, 1, 3, 1], vertical_alignment="center")
 with nav_prev:
     st.button(
         "◀ Previous", width="stretch", disabled=index == 0,
@@ -198,59 +235,19 @@ with nav_prev:
     )
 with nav_next:
     st.button(
-        "Next ▶", width="stretch", disabled=index >= n_images - 1,
-        on_click=go, args=(1, n_images),
+        "Next ▶" if index < n_images - 1 else "Done ✓", width="stretch",
+        type="primary", on_click=go, args=(1, n_images),
     )
-
-
-rev = st.session_state.annotate_rev.get(name, 0)
-result = detection(
-    image_path=display_img,
-    label_list=LABEL_LIST,
-    bboxes=display_boxes,
-    labels=[0] * len(display_boxes),
-    width=display_img.size[0],
-    height=display_img.size[1],
-    line_width=4,
-    use_space=True,
-    key=f"annot::{name}::{rev}",
-)
-
-if result is not None:
-    # The component only sends a value when the user clicks "Complete" /
-    # presses Space. Convert display pixels back to original pixels.
-    new_boxes = [[round(v * scale, 2) for v in item["bbox"]] for item in result]
-    # tolerant comparison so float round-tripping cannot trigger endless reruns
-    changed = entry is None or [[round(float(v), 2) for v in b] for b in saved_boxes] != new_boxes
-    if changed:
-        set_boxes(name, new_boxes, original_size)
-    # Auto-advance: Complete saves and moves to the next image automatically.
-    if index < n_images - 1:
-        st.session_state.annotate_index = index + 1
-        st.rerun()
-    elif changed:
-        # Last image: refresh once so the saved status updates. The component keeps
-        # returning its value on this image, so only rerun when something was just
-        # saved. An unconditional rerun here loops forever.
-        st.rerun()
-
-
-status_col, act1, act2 = st.columns([3, 1, 1])
 with status_col:
     if entry is None:
-        st.warning("Not saved yet — draw your boxes, then click **Complete**.")
+        st.caption("Not saved yet. Draw your boxes, or click **Next** if there is nothing to find.")
+    elif saved_boxes:
+        st.caption(f"✓ Saved: {len(saved_boxes)} box(es) · {original_size[0]}×{original_size[1]} px original")
     else:
-        st.success(f"Saved: {len(saved_boxes)} box(es) on this image "
-                   f"({original_size[0]}x{original_size[1]} px original).")
-with act1:
-    if st.button("Nothing to find here", width="stretch",
-                 help="Save this image with no boxes. Useful — it teaches the app what to ignore."):
-        set_boxes(name, [], original_size)
-        bump_rev(name)
-        st.rerun()
-with act2:
+        st.caption("✓ Saved: nothing to find on this image")
+with clear_col:
     if st.button("Clear boxes", width="stretch", disabled=not saved_boxes,
-                 help="Remove every box saved on this image."):
+                 help="Remove every box on this image."):
         set_boxes(name, [], original_size)
         bump_rev(name)
         st.rerun()

@@ -54,7 +54,7 @@
 <ol class="steps">
   <li>
     <h3>Download editha</h3>
-    <p><a href="https://github.com/montejo-kovacevich-lab/editha/archive/refs/heads/main.zip">Download the ZIP file</a> and unzip it. Inside are three folders for the three steps: <span class="f">1-transcribe</span>, <span class="f">2-structure</span> and <span class="f">3-check</span>. Each holds one page.</p>
+    <p><a href="https://github.com/montejo-kovacevich-lab/editha/archive/refs/heads/main.zip">Download the ZIP file</a> and unzip it. Open the folder <span class="f">1-2-3-transcribe-structure-check-llm</span>. It holds the three pages, one for each step.</p>
   </li>
   <li>
     <h3>Double-click a page</h3>
@@ -63,9 +63,9 @@
     <table>
       <thead><tr><th>Step</th><th>File</th><th>Page title</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td><span class="f">1-transcribe/1-transcribe-ocr-V.3.0.html</span></td><td>Museum label OCR</td></tr>
-        <tr><td>2</td><td><span class="f">2-structure/2-data-structuring-V.3.0.html</span></td><td>Museum label structuring</td></tr>
-        <tr><td>3</td><td><span class="f">3-check/3-manual-checks-reruns-V.4.0.html</span></td><td>Multi-parsing and manual corrections</td></tr>
+        <tr><td>1</td><td><span class="f">1-transcribe-ocr-V.3.0.html</span></td><td>Museum label OCR</td></tr>
+        <tr><td>2</td><td><span class="f">2-data-structuring-V.3.0.html</span></td><td>Museum label structuring</td></tr>
+        <tr><td>3</td><td><span class="f">3-manual-checks-reruns-V.4.0.html</span></td><td>Multi-parsing and manual corrections</td></tr>
       </tbody>
     </table>
     </div>
@@ -98,7 +98,7 @@
 </dl>
 
 <h2 id="s1">Step 1 · Type up the text <span class="j">(transcription, OCR)</span></h2>
-<p class="prose">Page: <span class="f">1-transcribe/1-transcribe-ocr-V.3.0.html</span>. Input: a folder of label pictures. Output: a spreadsheet with the columns <span class="f">Specimen.image</span>, <span class="f">Image.name</span>, <span class="f">Segments</span> and <span class="f">Model</span>.</p>
+<p class="prose">Page: <span class="f">1-transcribe-ocr-V.3.0.html</span>. Input: a folder of label pictures. Output: a spreadsheet with the columns <span class="f">Specimen.image</span>, <span class="f">Image.name</span>, <span class="f">Segments</span> and <span class="f">Model</span>.</p>
 <p class="prose">The model is asked for an <strong>exact transcription</strong> <span class="j">(diplomatic transcription)</span>: write what is there, with no correcting or tidying. Words it cannot be sure of are marked <span class="f">[?]</span> and unreadable ones <span class="f">[illegible]</span>.</p>
 
 <ol class="steps">
@@ -136,7 +136,7 @@
 </ol>
 
 <h2 id="s2">Step 2 · Sort the text into columns <span class="j">(data structuring)</span></h2>
-<p class="prose">Page: <span class="f">2-structure/2-data-structuring-V.3.0.html</span>. Input: the spreadsheet from step 1. Output: a spreadsheet with one column per fact you chose, plus a <span class="f">Tags</span> column listing which facts each label contained. The columns use standard Darwin Core names, so the result is <a href="#gbif">ready for GBIF</a>.</p>
+<p class="prose">Page: <span class="f">2-data-structuring-V.3.0.html</span>. Input: the spreadsheet from step 1. Output: a spreadsheet with one column per fact you chose, plus a <span class="f">Tags</span> column listing which facts each label contained. The columns use standard Darwin Core names, so the result is <a href="#gbif">ready for GBIF</a>.</p>
 
 <ol class="steps">
   <li>
@@ -168,7 +168,7 @@
 </ol>
 
 <h2 id="s3">Step 3 · Check the work <span class="j">(manual checks and re-reads)</span></h2>
-<p class="prose">Page: <span class="f">3-check/3-manual-checks-reruns-V.4.0.html</span>. Input: the spreadsheet from step 2 and the folder of label pictures. Optionally, the photos of the whole specimens. Output: a corrected spreadsheet and the evidence for how reliable the readings were.</p>
+<p class="prose">Page: <span class="f">3-manual-checks-reruns-V.4.0.html</span>. Input: the spreadsheet from step 2 and the folder of label pictures. Optionally, the photos of the whole specimens. Output: a corrected spreadsheet and the evidence for how reliable the readings were.</p>
 <div class="callout prose">
   <strong class="t">Why check?</strong>
   <p>An AI model can read a label wrongly with complete confidence. This step lets you find out how often, for your collection, and fix the mistakes.</p>

@@ -215,7 +215,7 @@ def browse_input(
     with column_path:
         path = st.text_input(
             label,
-            value=st.session_state.get(state_key) or default,
+            value=st.session_state.get(state_key) or default or "",
             help=help,
             placeholder=placeholder,
         )

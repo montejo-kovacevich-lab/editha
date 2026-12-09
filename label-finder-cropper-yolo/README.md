@@ -190,6 +190,8 @@ before it to have finished.
 
 ## Step 1 — Upload images
 
+Images must be **JPG, JPEG, PNG, TIF or TIFF** files (upper or lower case). Only files directly inside the folder you choose are used; sub-folders and other file types are skipped.
+
 Paste the full path to the folder holding your images and choose how many to bring
 in. That many are picked at random and **copied** into `data/01_train_val_subset`.
 Your originals are never changed.

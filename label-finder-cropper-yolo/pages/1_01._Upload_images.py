@@ -38,6 +38,11 @@ image_dir = browse_input(
     prompt="Choose the folder with your images",
     placeholder="/full/path/to/your/images",
 )
+st.caption(
+    "Accepted image types: **JPG, JPEG, PNG, TIF, TIFF** (capital letters are fine, "
+    "for example `.JPG`). Only files directly inside this folder are used; "
+    "sub-folders and other file types are skipped."
+)
 
 
 
@@ -68,7 +73,10 @@ if st.button("Import images"):
     ]
 
     if len(image_files) == 0:
-        st.error("No images found in that folder.")
+        st.error(
+            "No images found in that folder. The app looks for JPG, JPEG, PNG, TIF or TIFF "
+            "files directly inside it (sub-folders are not searched)."
+        )
         st.stop()
 
     if n_images > len(image_files):

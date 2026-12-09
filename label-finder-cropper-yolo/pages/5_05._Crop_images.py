@@ -79,6 +79,9 @@ with st.container(border=True):
         )
 
 if start_cropping:
+    if not source_directory.strip():
+        st.error("Choose the folder of images to crop first.")
+        st.stop()
     source_path = Path(source_directory).expanduser()
     if not source_path.is_dir():
         st.error(f"Image directory not found: {source_path}")

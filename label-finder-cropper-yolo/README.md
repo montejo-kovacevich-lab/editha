@@ -38,17 +38,19 @@ the installer.
 [**Download the app (ZIP)**](https://github.com/montejo-kovacevich-lab/editha/archive/refs/heads/main.zip)
 
 Unzip it somewhere you'll find again, like your Desktop or Documents, and open
-the `label-finder-cropper-yolo` folder.
+the `label-finder-cropper-yolo` folder. You will see two folders,
+`install_mac` and `install_windows`. Open the one for your computer. The files
+inside are numbered in the order to click them.
 
 (Or go to https://github.com/montejo-kovacevich-lab/editha, click the green
 **Code** button, then **Download ZIP**.)
 
 **3. Install it — double-click once**
 
-Double-click:
+In the folder for your computer, double-click file **1**:
 
-- **macOS:** `Install editha label finder.command`
-- **Windows:** `Install editha label finder.bat`
+- **macOS** (`install_mac`): `1_Install editha label finder.command`
+- **Windows** (`install_windows`): `1_Install editha label finder.bat`
 
 A black window opens and installs everything into a private `.venv` folder
 inside the app folder (nothing is installed elsewhere on your computer). This
@@ -82,10 +84,10 @@ You only do this once.
 
 **4. Start the app — double-click any time**
 
-Double-click:
+Double-click file **2**:
 
-- **macOS:** `Start editha label finder.command`
-- **Windows:** `Start editha label finder.bat`
+- **macOS** (`install_mac`): `2_Start editha label finder.command`
+- **Windows** (`install_windows`): `2_Start editha label finder.bat`
 
 The app opens in your web browser. A black window stays open in the background —
 **leave it open** while you work; closing it stops the app.
@@ -94,8 +96,9 @@ When you're finished, close the browser tab and then close the black window.
 
 (If you start the app before installing, it installs itself first.)
 
-**Updating:** download the ZIP again and copy your `projects` folder into the new
-app folder. Your work is stored in `projects/`.
+**Updating:** download the ZIP again and copy your `projects` folder (from inside
+the old `app` folder; older versions kept it next to the launcher files) into the
+new `app` folder. Your work is stored in `projects/`.
 
 ---
 
@@ -115,7 +118,7 @@ If you need it, download Python from https://www.python.org/downloads/
 
 ```bash
 git clone https://github.com/montejo-kovacevich-lab/editha
-cd editha/label-finder-cropper-yolo
+cd editha/label-finder-cropper-yolo/app
 ```
 
 ### 3. Install requirements
@@ -137,7 +140,7 @@ python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
 
 ### 5. Run the app
 
-Make sure you are inside the `editha/label-finder-cropper-yolo` directory, then:
+Make sure you are inside the `editha/label-finder-cropper-yolo/app` directory, then:
 
 ```bash
 python -m streamlit run app.py
@@ -169,7 +172,7 @@ The app opens in your browser. Choose a step from the sidebar.
 # Projects
 
 The front page is where you create, choose and delete projects. Everything a
-project produces is kept in its own folder under `projects/<name>/data/`, so
+project produces is kept in its own folder under `app/projects/<name>/data/`, so
 separate projects never overwrite each other's results.
 
 **Create or choose a project before you start Step 1.** The name shown at the top
@@ -206,11 +209,12 @@ Draw a box around **every object** you want the app to find, directly in the app
 
 - **Draw** a box: click and drag on an empty part of the image.
 - **Move or resize** a box: click it to select, then drag it or its corner handles.
-- **Delete** a box: switch **Mode** (right of the image) from *Transform* to *Del*,
-  click the box, then switch back to *Transform*.
-- Click **Complete** to save that image. The status line turns green.
-- For an image with nothing to find, click **Complete** without drawing, or use
-  **Nothing to find here**. These are useful — they teach the app what to ignore.
+- **Delete** a box: click it to select it, then press **Delete** on your keyboard or
+  click the **✕** in its corner. **Clear boxes** removes every box on the image.
+- When you are done with an image, click **Next**. There is no Save button: your
+  boxes are saved automatically.
+- If an image has nothing to find, just click **Next** without drawing. These images
+  are useful — they teach the app what to ignore.
 
 Your boxes are saved to `data/annotations.json` as you go, so you can close the app
 and come back later.
@@ -264,7 +268,7 @@ Cut-outs are saved to `data/04_cropping_result`.
 Everything lives under the folder for the project you have chosen:
 
 ```text
-projects/<your project>/
+app/projects/<your project>/
   data/01_train_val_subset     images brought in at Step 1
   data/annotations.json        the boxes you drew at Step 2
   data/02_yolo_dataset         the training set built at Step 2

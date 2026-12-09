@@ -1,9 +1,9 @@
 #!/bin/bash
 # One-time installer for the editha label finder (macOS).
-# Creates a private Python environment in the ".venv" folder next to this file
-# and installs everything the app needs. Nothing is installed system-wide.
+# Creates a private Python environment in the ".venv" folder inside the "app"
+# folder and installs everything the app needs. Nothing is installed system-wide.
 
-cd "$(dirname "$0")" || exit 1
+cd "$(dirname "$0")/../app" || exit 1
 
 pause() {
   # Keep the window open so the user can read the message (skipped when
@@ -68,5 +68,5 @@ fi
 
 echo
 echo "Installation complete."
-echo "From now on, double-click 'Start editha label finder.command' to open the app."
+echo "From now on, double-click '2_Start editha label finder.command' to open the app."
 pause

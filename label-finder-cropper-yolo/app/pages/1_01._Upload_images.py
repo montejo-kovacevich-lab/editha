@@ -30,7 +30,7 @@ with col1:
     """)
 
 with col2:
-    st.image("learning_curve.png")
+    st.image(str(Path(__file__).resolve().parents[1] / "assets" / "learning_curve.png"))
 
 image_dir = browse_input(
     "Folder containing your images (your originals are never changed)",

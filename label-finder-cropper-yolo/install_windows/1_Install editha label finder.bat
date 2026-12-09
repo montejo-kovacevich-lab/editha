@@ -1,10 +1,10 @@
 @echo off
 rem One-time installer for the editha label finder (Windows).
-rem Creates a private Python environment in the ".venv" folder next to this file
-rem and installs everything the app needs. Nothing is installed system-wide.
+rem Creates a private Python environment in the ".venv" folder inside the "app"
+rem folder and installs everything the app needs. Nothing is installed system-wide.
 
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0..\app"
 
 echo === editha label finder: installer ===
 echo.
@@ -70,7 +70,7 @@ if not exist "yolov8s.pt" (
 
 echo.
 echo Installation complete.
-echo From now on, double-click "Start editha label finder.bat" to open the app.
+echo From now on, double-click "2_Start editha label finder.bat" to open the app.
 if not defined EDITHA_NO_PAUSE pause
 exit /b 0
 

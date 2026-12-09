@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; font-family: "Source Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #wrap { display: inline-block; line-height: 0; }
+  canvas { display: block; border-radius: 4px; outline: none; touch-action: none; cursor: crosshair; }
+  #hint { margin: 8px 2px 0; font-size: 14px; line-height: 1.4; color: #6b7280; }
+  @media (prefers-color-scheme: dark) { #hint { color: #9aa3b2; } }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c" tabindex="0"></canvas></div>
+<div id="hint">Drag on the image to draw a box. Click a box to select it, then drag to move it or drag its handles to resize it. Press Delete (or click the ✕) to remove it.</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- Streamlit component protocol (v1), no libraries ----
+  function post(type, data) {
+    window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type: type }, data || {}), "*");
+  }
+
+  var canvas = document.getElementById("c");
+  var ctx = canvas.getContext("2d");
+  var hint = document.getElementById("hint");
+
+  var COLOR = "#e5322d";
+  var MIN = 6;          // smallest box edge in px
+  var HANDLE = 5;       // half size of a resize handle
+  var CLOSE = 18;       // size of the ✕ button
+
+  var token = null;     // identifies the image + revision currently loaded
+  var img = null;
+  var W = 0, H = 0, lineWidth = 3;
+  var boxes = [];       // {x, y, w, h} in display pixels
+  var sel = -1;         // selected box index
+  var drag = null;      // current gesture
+  var hoverCursor = "crosshair";
+
+  // ---- helpers ----
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function pt(e) {
+    var r = canvas.getBoundingClientRect();
+    return { x: clamp(e.clientX - r.left, 0, W), y: clamp(e.clientY - r.top, 0, H) };
+  }
+  function norm(b) {
+    var x0 = Math.min(b.x, b.x + b.w), y0 = Math.min(b.y, b.y + b.h);
+    return { x: x0, y: y0, w: Math.abs(b.w), h: Math.abs(b.h) };
+  }
+  function handlesOf(b) {
+    var cx = b.x + b.w / 2, cy = b.y + b.h / 2, r = b.x + b.w, d = b.y + b.h;
+    return [
+      { k: "nw", x: b.x, y: b.y }, { k: "n", x: cx, y: b.y }, { k: "ne", x: r, y: b.y },
+      { k: "e", x: r, y: cy }, { k: "se", x: r, y: d }, { k: "s", x: cx, y: d },
+      { k: "sw", x: b.x, y: d }, { k: "w", x: b.x, y: cy }
+    ];
+  }
+  function closeRect(b) {
+    // top-right corner, inside the box (or just outside when the box is tiny)
+    var s = CLOSE;
+    return { x: b.x + b.w - s - 2, y: b.y + 2, w: s, h: s };
+  }
+  function inRect(p, r) { return p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h; }
+
+  function hit(p) {
+    // 1. controls of the selected box
+    if (sel >= 0) {
+      var b = boxes[sel];
+      if (b.w > CLOSE * 2.5 && b.h > CLOSE * 2.5 && inRect(p, closeRect(b))) return { part: "close", i: sel };
+      var hs = handlesOf(b);
+      for (var k = 0; k < hs.length; k++) {
+        if (Math.abs(p.x - hs[k].x) <= HANDLE + 3 && Math.abs(p.y - hs[k].y) <= HANDLE + 3) return { part: "handle", i: sel, k: hs[k].k };
+      }
+    }
+    // 2. a box body (topmost first)
+    for (var i = boxes.length - 1; i >= 0; i--) {
+      var q = boxes[i];
+      if (p.x >= q.x && p.x <= q.x + q.w && p.y >= q.y && p.y <= q.y + q.h) return { part: "body", i: i };
+    }
+    return null;
+  }
+
+  var CURSORS = { nw: "nwse-resize", se: "nwse-resize", ne: "nesw-resize", sw: "nesw-resize", n: "ns-resize", s: "ns-resize", e: "ew-resize", w: "ew-resize" };
+
+  // ---- drawing ----
+  function draw() {
+    if (!W) return;
+    ctx.clearRect(0, 0, W, H);
+    if (img && img.complete) ctx.drawImage(img, 0, 0, W, H);
+    var all = boxes.slice();
+    if (drag && drag.kind === "draw") all.push(norm(drag.box));
+    for (var i = 0; i < all.length; i++) {
+      var b = all[i], isSel = (i === sel && !(drag && drag.kind === "draw"));
+      ctx.lineWidth = isSel ? lineWidth + 1 : lineWidth;
+      ctx.strokeStyle = COLOR;
+      ctx.fillStyle = isSel ? "rgba(229,50,45,0.12)" : "rgba(229,50,45,0.05)";
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      ctx.strokeRect(b.x, b.y, b.w, b.h);
+    }
+    if (sel >= 0 && sel < boxes.length && !(drag && drag.kind === "draw")) {
+      var s = boxes[sel], hs = handlesOf(s);
+      ctx.lineWidth = 1.5; ctx.strokeStyle = COLOR; ctx.fillStyle = "#fff";
+      hs.forEach(function (h) { ctx.fillRect(h.x - HANDLE, h.y - HANDLE, HANDLE * 2, HANDLE * 2); ctx.strokeRect(h.x - HANDLE, h.y - HANDLE, HANDLE * 2, HANDLE * 2); });
+      if (s.w > CLOSE * 2.5 && s.h > CLOSE * 2.5) {
+        var c = closeRect(s);
+        ctx.fillStyle = COLOR; ctx.fillRect(c.x, c.y, c.w, c.h);
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.beginPath();
+        ctx.moveTo(c.x + 5, c.y + 5); ctx.lineTo(c.x + c.w - 5, c.y + c.h - 5);
+        ctx.moveTo(c.x + c.w - 5, c.y + 5); ctx.lineTo(c.x + 5, c.y + c.h - 5); ctx.stroke();
+      }
+    }
+  }
+
+  // ---- send the current boxes to Python ----
+  function send() {
+    post("streamlit:setComponentValue", {
+      value: { token: token, boxes: boxes.map(function (b) { return [b.x, b.y, b.w, b.h]; }) },
+      dataType: "json"
+    });
+  }
+
+  function removeSelected() {
+    if (sel < 0) return;
+    boxes.splice(sel, 1);
+    sel = -1;
+    draw(); send();
+  }
+
+  // ---- pointer gestures ----
+  canvas.addEventListener("pointerdown", function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    canvas.focus();
+    var p = pt(e), h = hit(p);
+    canvas.setPointerCapture(e.pointerId);
+    if (h && h.part === "close") { removeSelected(); return; }
+    if (h && h.part === "handle") {
+      drag = { kind: "resize", k: h.k, i: h.i, start: p, orig: { x: boxes[h.i].x, y: boxes[h.i].y, w: boxes[h.i].w, h: boxes[h.i].h }, moved: false };
+    } else if (h && h.part === "body") {
+      sel = h.i;
+      drag = { kind: "move", i: h.i, start: p, orig: { x: boxes[h.i].x, y: boxes[h.i].y }, moved: false };
+    } else {
+      sel = -1;
+      drag = { kind: "draw", start: p, box: { x: p.x, y: p.y, w: 0, h: 0 } };
+    }
+    draw();
+  });
+
+  canvas.addEventListener("pointermove", function (e) {
+    var p = pt(e);
+    if (!drag) {
+      var h = hit(p);
+      var cur = !h ? "crosshair" : h.part === "close" ? "pointer" : h.part === "handle" ? CURSORS[h.k] : "move";
+      if (cur !== hoverCursor) { hoverCursor = cur; canvas.style.cursor = cur; }
+      return;
+    }
+    var dx = p.x - drag.start.x, dy = p.y - drag.start.y;
+    if (drag.kind === "draw") {
+      drag.box = { x: drag.start.x, y: drag.start.y, w: dx, h: dy };
+    } else if (drag.kind === "move") {
+      var b = boxes[drag.i];
+      b.x = clamp(drag.orig.x + dx, 0, W - b.w);
+      b.y = clamp(drag.orig.y + dy, 0, H - b.h);
+      drag.moved = drag.moved || Math.abs(dx) > 1 || Math.abs(dy) > 1;
+    } else if (drag.kind === "resize") {
+      var o = drag.orig, x0 = o.x, y0 = o.y, x1 = o.x + o.w, y1 = o.y + o.h;
+      if (drag.k.indexOf("w") >= 0) x0 = clamp(p.x, 0, W);
+      if (drag.k.indexOf("e") >= 0) x1 = clamp(p.x, 0, W);
+      if (drag.k.indexOf("n") >= 0) y0 = clamp(p.y, 0, H);
+      if (drag.k.indexOf("s") >= 0) y1 = clamp(p.y, 0, H);
+      boxes[drag.i] = { x: Math.min(x0, x1), y: Math.min(y0, y1), w: Math.abs(x1 - x0), h: Math.abs(y1 - y0) };
+      drag.moved = true;
+    }
+    draw();
+  });
+
+  function finish(e) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (d.kind === "draw") {
+      var b = norm(d.box);
+      if (b.w >= MIN && b.h >= MIN) { boxes.push(b); sel = boxes.length - 1; draw(); send(); return; }
+      draw(); return;      // a plain click on empty space: just deselects
+    }
+    if (d.kind === "resize") {
+      var r = boxes[d.i];
+      if (r.w < MIN || r.h < MIN) { boxes[d.i] = { x: d.orig.x, y: d.orig.y, w: d.orig.w, h: d.orig.h }; }
+    }
+    draw();
+    if (d.moved) send();
+  }
+  canvas.addEventListener("pointerup", finish);
+  canvas.addEventListener("pointercancel", finish);
+
+  canvas.addEventListener("keydown", function (e) {
+    if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); removeSelected(); }
+    else if (e.key === "Escape") { sel = -1; draw(); }
+  });
+
+  // ---- receive arguments from Streamlit ----
+  function onRender(args) {
+    if (!args) return;
+    if (args.token !== token) {
+      // a different image (or a reset): load it. Same token = a plain rerun, keep local state.
+      token = args.token;
+      W = args.width; H = args.height; lineWidth = args.line_width || 3;
+      var dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      canvas.style.width = W + "px"; canvas.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      boxes = (args.boxes || []).map(function (b) { return { x: b[0], y: b[1], w: b[2], h: b[3] }; });
+      sel = -1; drag = null;
+      img = new Image();
+      img.onload = draw;
+      img.onerror = function () {
+        ctx.clearRect(0, 0, W, H); ctx.fillStyle = "#b91c1c"; ctx.font = "16px sans-serif";
+        ctx.fillText("The image could not be shown.", 16, 32);
+      };
+      img.src = args.image;
+      draw();
+    }
+    post("streamlit:setFrameHeight", { height: H + hint.offsetHeight + 16 });
+  }
+
+  window.addEventListener("message", function (e) {
+    if (e.data && e.data.type === "streamlit:render") onRender(e.data.args);
+  });
+  post("streamlit:componentReady", { apiVersion: 1 });
+})();
+</script>
+</body>
+</html>

@@ -14,14 +14,14 @@ It is aimed at people who can't code. Nothing is uploaded anywhere except direct
 
 ## The pipeline
 
-*editha* is four steps in two folders: step 0 uses the YOLO app in `0-find-and-crop-text-yolo`, and steps 1 to 3 are the three LLM pages in `1-2-3-transcribe-structure-check-llm`. Each folder has a README with instructions.
+*editha* is four steps in two folders: step 0, finding and cropping the text, is the app in `0-find-and-crop` (it uses YOLO and needs Python), and steps 1 to 3, reading and checking it, are the three pages in `1-3-read-and-check` (they use an AI model through an API key). Each folder has a README with instructions.
 
 | Step | Folder | What it does | In | Out | Needs |
 |---|---|---|---|---|---|
-| **0 · Find & crop** (optional) | [`0-find-and-crop-text-yolo/`](0-find-and-crop-text-yolo/) | A YOLOv8 model finds the text (labels, pages, or any object) in a photo and crops each to its own image. If the pretrained model misses things on a new collection, train a free model with a small number of annotated images. | specimen photos | label crops | Python 3.10+ (one-click installer for macOS and Windows) |
-| **1 · Transcribe** | [`1-2-3-transcribe-structure-check-llm/`](1-2-3-transcribe-structure-check-llm/) | A vision LLM reads each crop: the first reading (parse 1). | label crops | raw text CSV | A browser and an OpenAI or Anthropic API key |
-| **2 · Structure** | [`1-2-3-transcribe-structure-check-llm/`](1-2-3-transcribe-structure-check-llm/) | Sorts the raw text into Darwin Core fields. | raw text CSV | Darwin Core CSV | The same |
-| **3 · Check** | [`1-2-3-transcribe-structure-check-llm/`](1-2-3-transcribe-structure-check-llm/) | Flags doubtful records, re-reads them from the image (parses 2 and 3), and lets a human correct what is left. | Darwin Core CSV + crops | checked Darwin Core CSV | The same |
+| **0 · Find & crop** (optional) | [`0-find-and-crop/`](0-find-and-crop/) | A YOLOv8 model finds the text (labels, pages, or any object) in a photo and crops each to its own image. If the pretrained model misses things on a new collection, train a free model with a small number of annotated images. | specimen photos | label crops | Python 3.10+ (one-click installer for macOS and Windows) |
+| **1 · Transcribe** | [`1-3-read-and-check/`](1-3-read-and-check/) | A vision LLM reads each crop: the first reading (parse 1). | label crops | raw text CSV | A browser and an OpenAI or Anthropic API key |
+| **2 · Structure** | [`1-3-read-and-check/`](1-3-read-and-check/) | Sorts the raw text into Darwin Core fields. | raw text CSV | Darwin Core CSV | The same |
+| **3 · Check** | [`1-3-read-and-check/`](1-3-read-and-check/) | Flags doubtful records, re-reads them from the image (parses 2 and 3), and lets a human correct what is left. | Darwin Core CSV + crops | checked Darwin Core CSV | The same |
 
 Step 0 runs on your own computer. Only the label crops go to the API, directly from your browser to OpenAI or Anthropic. Skip step 0 if you already have images of individual labels, notebook pages or ledger scans.
 

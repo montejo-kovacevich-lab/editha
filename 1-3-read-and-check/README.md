@@ -1,12 +1,12 @@
-# 1 · 2 · 3 — Transcribe, structure, check (LLM)
+# 1–3 · Read and check (transcribe, structure, check)
 
 Steps 1 to 3 of [*editha*](../README.md). Step-by-step instructions: [label reader guide](https://montejo-kovacevich-lab.github.io/editha/label-reader.html).
 
-The museum specimen label version of the three LLM steps. They are three standalone single-file HTML apps. Open a file in your browser, drop in images or CSVs, paste an API key. All API calls go directly from the page to OpenAI or Anthropic; nothing is uploaded anywhere else. Results, prompts and settings are kept in the browser (localStorage) until you click **Start over**.
+The museum specimen label version of the three steps that use an AI model (a vision LLM). They are three standalone single-file HTML apps. Open a file in your browser, drop in images or CSVs, paste an API key. All API calls go directly from the page to OpenAI or Anthropic; nothing is uploaded anywhere else. Results, prompts and settings are kept in the browser (localStorage) until you click **Start over**.
 
 | File | Step | Input | Output |
 |---|---|---|---|
-| `1-transcribe-ocr-V.3.0.html` | 1. Transcribe | Folder of label images (the crops from [step 0](../0-find-and-crop-text-yolo/), or images you already have) | CSV: `Specimen.image, Image.name, Segments, Model` |
+| `1-transcribe-ocr-V.3.0.html` | 1. Transcribe | Folder of label images (the crops from [step 0](../0-find-and-crop/), or images you already have) | CSV: `Specimen.image, Image.name, Segments, Model` |
 | `2-data-structuring-V.3.0.html` | 2. Structure | Step 1 CSV | Darwin Core CSV plus a `Tags` column |
 | `3-manual-checks-reruns-V.4.0.html` | 3. Check | Step 2 CSV, folder of crops, optional specimen photos | Corrected CSV, Parse 2/3 CSVs, comparison CSV, run info |
 

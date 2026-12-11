@@ -23,6 +23,8 @@ It is aimed at people who can't code. Nothing is uploaded anywhere except direct
 | **2 · Structure** | [`1-3-read-and-check/`](1-3-read-and-check/) | Sorts the raw text into Darwin Core fields. | raw text CSV | Darwin Core CSV | The same |
 | **3 · Check** | [`1-3-read-and-check/`](1-3-read-and-check/) | Flags doubtful records, re-reads them from the image (parses 2 and 3), and lets a human correct what is left. | Darwin Core CSV + crops | checked Darwin Core CSV | The same |
 
+For ledger or notebook pages that hold many records per image, steps 2 and 3 have a **several records per image** version (V.3.1 and V.4.1); see the [read and check README](1-3-read-and-check/README.md#several-records-per-image-ledger-and-notebook-pages).
+
 Step 0 runs on your own computer. Only the label crops go to the API, directly from your browser to OpenAI or Anthropic. Skip step 0 if you already have images of individual labels, notebook pages or ledger scans.
 
 The pages for steps 1 to 3 in this version are tuned for **museum specimen labels**. Modules for biodiversity archives and a more open-ended module are planned.

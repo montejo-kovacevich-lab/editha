@@ -2637,8 +2637,8 @@ function syncFinalEdit() {
 
 /* ---- date order check (before a run that reads eventDate), as on the structuring page ---- */
 const DATE_FORMATS = {
-  dmy:     { label: "DD/MM/YY(YY)", line: "Numeric dates on these labels are day/month/year (DD/MM/YY or DD/MM/YYYY): 04/05/60 -> 1960-05-04." },
-  mdy:     { label: "MM/DD/YY(YY)", line: "Numeric dates on these labels are month/day/year (MM/DD/YY or MM/DD/YYYY): 04/05/60 -> 1960-04-05." },
+  dmy:     { label: "DD/MM/YY(YY)", line: "Numeric dates on these labels are day/month/year (DD/MM/YY or DD/MM/YYYY): 04/05/60 -> 1960-05-04. Two-digit years 50 to 99 are 1900s and 00 to 09 are 2000s (04/05/02 -> 2002-05-04); never guess another century for the whole page." },
+  mdy:     { label: "MM/DD/YY(YY)", line: "Numeric dates on these labels are month/day/year (MM/DD/YY or MM/DD/YYYY): 04/05/60 -> 1960-04-05. Two-digit years 50 to 99 are 1900s and 00 to 09 are 2000s (04/05/02 -> 2002-04-05); never guess another century for the whole page." },
   unknown: { label: "Unknown",      line: "The day/month order on these labels is unknown. If one number is over 12, it is the day. If both could be the day or the month and nothing on the label settles it (a Roman numeral or month name does), give eventDate as the year only." },
   custom:  { label: "Custom…" },
 };

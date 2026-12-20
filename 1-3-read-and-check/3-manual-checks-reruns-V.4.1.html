@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multi-parsing and manual corrections</title>
+<title>editha · 3 Check (several records per image)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Public+Sans:wght@400;500;600;700&family=Pinyon+Script&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   /* ==================================================================
      Tokens: a collection drawer. Green-grey drawer lining, a tray for
@@ -14,17 +14,17 @@
      actions, specimen red for disagreement.
      ================================================================== */
   :root {
-    --drawer: #E7EAE9;      /* page background: neutral cool grey */
-    --tray: #F5F6F6;        /* panels and controls */
-    --tray-2: #ECEFEF;      /* hover and quiet fills */
-    --ink: #1B2424;
-    --muted: #55605E;
-    --faint: #5E6967;
-    --rule: #CDD3D2;
-    --rule-soft: #DEE2E1;
-    --pin: #2F4B7C;         /* actions: ink blue (buttons, focus, progress) */
+    --drawer: #F1F4F6;      /* page background: neutral cool grey */
+    --tray: #FAFBFC;        /* panels and controls */
+    --tray-2: #E9EEF1;      /* hover and quiet fills */
+    --ink: #15202B;
+    --muted: #55626E;
+    --faint: #5F6C78;
+    --rule: #D2D9DF;
+    --rule-soft: #E1E6EA;
+    --pin: #0A6C8C;         /* actions: editha teal (buttons, focus, progress) */
     --pin-ink: #FFFFFF;
-    --pin-soft: #E3E9F3;
+    --pin-soft: #DFEEF3;
     --verdigris: #2C6858;
     --red: #C2461B;         /* wrong, disagree, danger: vermilion */
     --red-soft: #FBE6DC;
@@ -32,25 +32,25 @@
     --ochre-soft: #FBEFC8;
     --tag: #5A5E8E;         /* column chips */
     --paper: #FFFFFD;       /* labels and the results sheet */
-    --paper-ink: #1B2424;
+    --paper-ink: #15202B;
     --paper-muted: #6A7573;
     --paper-rule: #E3E6E5;
     --foam: #EDEFE8;        /* the tray the label lies on */
-    --shadow: 0 1px 2px rgba(27, 36, 36, .08), 0 4px 14px rgba(27, 36, 36, .06);
-    --ui: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --shadow: 0 1px 2px rgba(21, 32, 43, .08), 0 4px 14px rgba(21, 32, 43, .06);
+    --ui: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
     --typed: "Courier Prime", "Courier New", Courier, monospace;
     --r: 8px;
     /* verdicts on paper (paper stays light in both themes) */
     --ok: #127A5B; --ok-text: #0E6B4F; --ok-soft: #DDF0E8; --ok-line: #9FD3BF;
     --bad: #C2461B; --bad-text: #A83A12; --bad-soft: #FBE6DC;
     --warn-text: #7A5200; --warn-soft: #FBEFC8;
-    --act: #2F4B7C; --act-soft: #E3E9F3; --tag-paper: #5A5E8E;
+    --act: #0A6C8C; --act-soft: #DFEEF3; --tag-paper: #5A5E8E;
     --highlight: #FFF3BF;   /* the row you are on */
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --drawer: #161A1A; --tray: #1E2323; --tray-2: #252B2B; --ink: #E6EBEA; --muted: #A0AAA8; --faint: #828D8B;
-      --rule: #353D3D; --rule-soft: #2B3232; --pin: #8FA8D6; --pin-ink: #0F1614; --pin-soft: #23304A;
+      --drawer: #0F161C; --tray: #172029; --tray-2: #1D2832; --ink: #E5EBEF; --muted: #9AA8B4; --faint: #84929E;
+      --rule: #2A3743; --rule-soft: #22303B; --pin: #5CC2E0; --pin-ink: #0F1614; --pin-soft: #15303B;
       --red: #F08A5D; --red-soft: #3D2418; --ochre: #E0B860; --ochre-soft: #3A3220; --tag: #A9ADD9;
       --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .25);
     }
@@ -482,7 +482,7 @@
   .filter-btn.active { background: var(--act-soft); border-color: var(--act); color: var(--act); }
   .fb-n { min-width: 16px; height: 16px; border-radius: 999px; background: var(--act); color: #fff; font-size: 10px; line-height: 16px; text-align: center; padding: 0 4px; }
   .filter-pop { position: fixed; z-index: 60; width: 340px; max-width: calc(100vw - 16px); overflow: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
-    background: var(--tray); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 14px 36px rgba(27, 36, 36, .22); }
+    background: var(--tray); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 14px 36px rgba(21, 32, 43, .22); }
   .fp-head { display: flex; align-items: baseline; gap: 10px; }
   .fp-head b { font-size: 15px; }
   .fp-head span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -621,7 +621,7 @@
   /* parse-2 columns appear once parse 2 has run, parse-3 columns once parse 3 has */
   #sheet.no-p2 th:nth-child(4), #sheet.no-p2 th:nth-child(5), #sheet.no-p2 td:nth-child(4), #sheet.no-p2 td:nth-child(5) { display: none; }
   #sheet.no-p3 th:nth-child(6), #sheet.no-p3 th:nth-child(7), #sheet.no-p3 td:nth-child(6), #sheet.no-p3 td:nth-child(7) { display: none; }
-  tbody tr:hover td { background: #F5F6F6; }
+  tbody tr:hover td { background: #FAFBFC; }
   tbody tr[aria-selected=true] td { background: var(--highlight); }
   tbody tr[aria-selected=true] td:first-child { box-shadow: inset 3px 0 0 var(--act), 1px 0 0 var(--paper-rule); color: var(--paper-ink); }
   /* spacer rows that stand in for rows not built yet (long tables) */
@@ -753,16 +753,36 @@
   body.simple .rail-note,
   body.simple .prompt-col, body.simple .col-drag[data-col=prompt] { display: none !important; }
   body.simple .row2 { grid-template-columns: 1fr; }   /* only the model picker */
+
+  /* ==================================================================
+     editha shared header: the same wordmark, step rail and description
+     line in every step page, matching the guides site.
+     ================================================================== */
+  .ed-wm { font-family: "Pinyon Script", "Snell Roundhand", cursive; font-size: 30px; line-height: 1; font-weight: 400;
+    color: var(--ink); text-decoration: none; margin-right: 2px; flex: none; }
+  .ed-rail { display: flex; flex-wrap: wrap; gap: 2px; font-size: 13.5px; }
+  .ed-rail a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 4px; border: 1px solid transparent;
+    color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .ed-rail a:hover { color: var(--ink); background: var(--tray-2); }
+  .ed-rail b { font: 500 11.5px/1 "IBM Plex Mono", ui-monospace, monospace; display: grid; place-items: center; width: 19px; height: 19px;
+    border: 1.5px solid currentColor; }
+  .ed-rail a.opt b { border-style: dashed; }   /* step 0 is optional, as on the site */
+  .ed-rail a[aria-current="page"] { color: var(--pin); background: var(--pin-soft); font-weight: 600;
+    border-color: color-mix(in srgb, var(--pin) 35%, transparent); }
+  header h1.ed-sub { flex-basis: 100%; order: 9; margin: 0; font-size: 13px; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: var(--muted); }
+  header h1.ed-sub strong { color: var(--ink); font-weight: 600; margin-right: 6px; }
+  header h1.ed-sub a { color: var(--pin); margin-left: 6px; white-space: nowrap; }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="brand">
-    <h1>Multi-parsing and manual corrections</h1>
+    <a class="ed-wm" href="https://montejo-kovacevich-lab.github.io/editha/" target="_blank" rel="noopener" title="editha guides">editha</a>
+    <nav class="ed-rail" aria-label="editha steps"><a class="opt" href="https://montejo-kovacevich-lab.github.io/editha/label-finder.html" target="_blank" rel="noopener"><b>0</b>Find &amp; crop</a><a href="1-transcribe-ocr-V.3.0.html" target="_blank" rel="noopener"><b>1</b>Transcribe</a><a href="2-data-structuring-V.3.1.html" target="_blank" rel="noopener"><b>2</b>Structure</a><a href="3-manual-checks-reruns-V.4.1.html" aria-current="page"><b>3</b>Check</a></nav>
     <!-- Simplified mode: hides the optional and advanced options (only hides, nothing is lost) -->
     <label class="switch has-tip" id="simpleSwitch"><input type="checkbox" id="simpleMode"><span class="track" aria-hidden="true"></span>Simplified mode
-      <span class="tip" role="tooltip">Keeps only the essentials: the CSV, the label images, the columns, the API key, Parse 2 and 3, the right-value buttons, the Corrected CSV, the comparison CSV and run info. Model settings, the prompt, rates and the other downloads are hidden, not deleted, and keep their current settings: switch it off to get them back.</span></label>
+      <span class="tip" role="tooltip">Keeps only the essentials: the CSV, the label images, the columns, the API key, Parse 2 and 3, the right-value buttons, Save checked CSV, the comparison CSV and run info. Model settings, the prompt, rates and the other downloads are hidden, not deleted, and keep their current settings: switch it off to get them back.</span></label>
   </div>
   <div class="actions">
     <details class="menu" id="downloadMenu">
@@ -787,7 +807,7 @@
       <span class="tip" role="tooltip">Saves a .txt with counts, agreement and flip rates per column, your marks, tokens per model, settings, column notes, the prompts as sent and failures. For lab notes or methods.</span>
     </span>
     <span class="has-tip">
-      <button class="btn primary" id="saveFixed" type="button" disabled>Corrected CSV</button>
+      <button class="btn primary" id="saveFixed" type="button" disabled>Save checked CSV</button>
       <span class="tip" role="tooltip">Your parse-1 CSV with every checked value set by your marks: P1 or Both keep parse 1, P2 or P3 take that parse, Neither takes your correction. Unmarked values keep parse 1 (flagged if the parses didn't agree). Rows marked Neither without a correction open in a window first. For each compared column, <code>.parse1</code>, <code>.parse2</code> and <code>.source</code> are added at the end, and <code>Tags</code> follows the corrected values.</span>
     </span>
     <span class="has-tip">
@@ -795,6 +815,7 @@
       <span class="tip" role="tooltip">Removes every parse-2 and parse-3 read, your right-value marks and your corrections, saved in this browser. Asks first, and can also forget the CSV, columns, prompt, settings and saved key. Download what you still need first.</span>
     </span>
   </div>
+  <h1 class="ed-sub"><strong>3 · Check</strong>Doubtful values are flagged, read again (parses 2 and 3) and corrected by you. This version handles several records per image.<a href="https://montejo-kovacevich-lab.github.io/editha/label-reader.html#ledgers" target="_blank" rel="noopener">Guide ↗</a></h1>
 </header>
 
 <div class="layout no-prompt" id="layout">

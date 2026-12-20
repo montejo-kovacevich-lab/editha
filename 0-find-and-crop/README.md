@@ -1,6 +1,6 @@
-# 0 · Find and crop text (*editha* label finder)
+# 0 · Find & crop
 
-Part of [*editha*](../README.md). Step-by-step instructions: [label finder guide](https://montejo-kovacevich-lab.github.io/editha/label-finder.html). This step is optional: you only need it if your images are photos of whole specimens and you want each label cropped to its own image. If you already have images of individual labels, notebook pages or ledger scans, skip to [`1-3-read-and-check`](../1-3-read-and-check/).
+Part of [*editha*](../README.md). Step-by-step instructions: [Find & crop guide](https://montejo-kovacevich-lab.github.io/editha/label-finder.html). This step is optional: you only need it if your images are photos of whole specimens and you want each label cropped to its own image. If you already have images of individual labels, notebook pages or ledger scans, skip to [`1-3-read-and-check`](../1-3-read-and-check/).
 
 This app lets you train a model to identify labels (or any other object) in images, and then crops the labels. 
 
@@ -174,7 +174,7 @@ The front page is where you create, choose and delete projects. Everything a
 project produces is kept in its own folder under `app/projects/<name>/data/`, so
 separate projects never overwrite each other's results.
 
-**Create or choose a project before you start Step 1.** The name shown at the top
+**Create or choose a project before you start Step 0a.** The name shown at the top
 of every page is the project your work is being filed under.
 
 > Project names cannot contain spaces — use underscores instead.
@@ -190,7 +190,7 @@ of every page is the project your work is being filed under.
 Work through the steps **in order**, using the sidebar. Each step needs the one
 before it to have finished.
 
-## Step 1 — Upload images
+## Step 0a · Upload images
 
 Images must be **JPG, JPEG, PNG, TIF or TIFF** files (upper or lower case). Only files directly inside the folder you choose are used; sub-folders and other file types are skipped.
 
@@ -200,13 +200,13 @@ Your originals are never changed.
 
 Importing again **replaces** what you imported before in this project: the old
 images, the boxes drawn on them and the training set built from them are removed,
-so Step 2 only shows the new images.
+so Step 0b only shows the new images.
 
 Around 20–50 is a reasonable start. 20% are held back automatically so the app can
 check its own work. Use more if the objects you want to find are complex, or vary a
 lot between images.
 
-## Step 2 — Annotate
+## Step 0b · Annotate
 
 Draw a box around **every object** you want the app to find, directly in the app.
 
@@ -229,9 +229,9 @@ Then open **Check your boxes** and page through a few images. Every green box sh
 sit around an object. If not, fix the boxes above and build again.
 
 > If you change any boxes afterwards, **click Build training set again** —
-> otherwise Step 3 learns from the old boxes. The app warns you when this happens.
+> otherwise Step 0c learns from the old boxes. The app warns you when this happens.
 
-## Step 3 — Train the model
+## Step 0c · Train the model
 
 Choose the number of training rounds — at least 50 is recommended; more rounds
 means better results but a longer wait — then click **Start training**.
@@ -246,13 +246,13 @@ runs/detect/1.1/weights/best.pt
 A full log is written to `runs/train_log.txt`. If training fails, that file usually
 says why.
 
-## Step 4 — Predict
+## Step 0d · Predict
 
 Runs the trained model over a folder of images so you can see what it finds, before
 you cut anything out. Preview images with the boxes drawn on are written to
 `data/03_prediction_preview` — open a few and check they look right.
 
-## Step 5 — Crop
+## Step 0e · Crop
 
 Cuts out one image per object found. You can set:
 
@@ -272,11 +272,11 @@ Everything lives under the folder for the project you have chosen:
 
 ```text
 app/projects/<your project>/
-  data/01_train_val_subset     images brought in at Step 1
-  data/annotations.json        the boxes you drew at Step 2
-  data/02_yolo_dataset         the training set built at Step 2
-  data/03_prediction_preview   previews from Step 4
-  data/04_cropping_result      cut-out images from Step 5
+  data/01_train_val_subset     images brought in at Step 0a
+  data/annotations.json        the boxes you drew at Step 0b
+  data/02_yolo_dataset         the training set built at Step 0b
+  data/03_prediction_preview   previews from Step 0d
+  data/04_cropping_result      cut-out images from Step 0e
 ```
 
 ---

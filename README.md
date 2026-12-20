@@ -34,6 +34,10 @@ Inside are two folders, one for each part of editha.
 - Step 0 runs on your computer. Steps 1 to 3 send each picture from your browser straight to OpenAI or Anthropic, and nowhere else.
 - The result is a spreadsheet (CSV) with standard [Darwin Core](https://dwc.tdwg.org/) column names, ready for **GBIF**. Before publishing, add the columns that are not on the label (such as `occurrenceID` and `basisOfRecord`) and remove the helper columns (`Tags`, `.parse1`, `.parse2`, `.source`). [More on GBIF](https://montejo-kovacevich-lab.github.io/editha/label-reader.html#gbif).
 
+## Authors
+
+Christina Panagaki, Bianca Sarcani and Gabriela Montejo-Kovacevich.
+
 ---
 
 Technical details: [`0-find-and-crop/README.md`](0-find-and-crop/README.md) and [`1-3-read-and-check/README.md`](1-3-read-and-check/README.md).

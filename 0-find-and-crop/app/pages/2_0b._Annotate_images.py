@@ -1,4 +1,4 @@
-"""Step 2 - Annotate labels directly in the app (no CVAT / Docker needed).
+"""Step 0b - Annotate labels directly in the app (no CVAT / Docker needed).
 
 Boxes are drawn with the small drawing component in ``backend/box_annotator``. They
 are saved as soon as they change, and again when the user clicks Next or Previous, so
@@ -22,6 +22,11 @@ from backend.dataset import (
     save_annotations,
 )
 from backend.images import exif_orientation, load_rgb, make_display_image, raw_to_upright_box
+
+# editha logo at the top of the sidebar, linking to the guides (display only)
+st.logo(str(Path(__file__).resolve().parents[1] / "assets" / "editha-lockup.svg"),
+        size="large", link="https://montejo-kovacevich-lab.github.io/editha/label-finder.html",
+        icon_image=str(Path(__file__).resolve().parents[1] / "assets" / "editha-mark.svg"))
 
 current_proj = st.session_state.get("current_project", "No project selected")
 st.info(f"Current project: **{current_proj}**")
@@ -133,7 +138,7 @@ def go(delta: int, n: int):
 # Page
 # ---------------------------------------------------------------------------
 
-st.title("Step 2 — Annotate")
+st.title("Step 0b · Annotate")
 st.write(
     "Draw a box around **every object** you want the app to find. Your boxes are saved "
     "automatically. When you are done with an image, click **Next**."
@@ -146,7 +151,7 @@ n_images = len(images)
 if n_images == 0:
     st.warning(
         f"No images found in `{ORIGINAL_DIR.relative_to(PROJECT_ROOT)}`. "
-        "Go back to Step 1 and import some images first."
+        "Go back to Step 0a and import some images first."
     )
     st.stop()
 
@@ -306,7 +311,7 @@ if st.button(
                 f"Training set ready in `{out.relative_to(PROJECT_ROOT)}`: "
                 f"{n_train} images to learn from, {n_val} kept back for checking, {total_boxes} boxes in total."
             )
-            st.info("Continue to Step 3 to train the model.")
+            st.info("Continue to Step 0c to train the model.")
             st.session_state["dataset_built"] = True
 
 # --- verify what the model will actually see --------------------------------

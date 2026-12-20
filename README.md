@@ -1,6 +1,10 @@
-# *editha*
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/editha-lockup-dark.svg"><img src="docs/brand/editha-lockup.svg" alt="editha" height="96"></picture></h1>
 
-A no-code pipeline for turning images of text into structured data, using YOLO for finding text regions and vision-LLM API calls for transcription and structuring.
+*crop · transcribe · structure biodiversity data*
+
+**Turn pictures of handwritten and typed labels into a spreadsheet you can search, then check the result before you rely on it.**
+
+A no-code pipeline in four steps: **0 · Find & crop**, **1 · Transcribe**, **2 · Structure**, **3 · Check**. It uses YOLO to find the text in a photo and a vision-language model, through an API key, to read and structure it.
 
 *editha* works on any text: labels, ledgers, notebooks, forms, signs. It will have modules specialised for **museum specimen labels** and **biodiversity archives**, plus one more **open-ended** module for any other kind of text.
 
@@ -10,17 +14,17 @@ It is aimed at people who can't code. Nothing is uploaded anywhere except direct
 
 ## Guides
 
-**Start here: [the *editha* guides](https://montejo-kovacevich-lab.github.io/editha/)**. Plain-language instructions for what *editha* does and how to run each part: an [overview](https://montejo-kovacevich-lab.github.io/editha/), a [label finder guide](https://montejo-kovacevich-lab.github.io/editha/label-finder.html) and a [label reader guide](https://montejo-kovacevich-lab.github.io/editha/label-reader.html).
+**Start here: [the *editha* guides](https://montejo-kovacevich-lab.github.io/editha/)**. Plain-language instructions for what *editha* does and how to run each part: an [overview](https://montejo-kovacevich-lab.github.io/editha/), a [Find & crop guide](https://montejo-kovacevich-lab.github.io/editha/label-finder.html) (step 0) and a [Read & check guide](https://montejo-kovacevich-lab.github.io/editha/label-reader.html) (steps 1 to 3).
 
 ## The pipeline
 
-*editha* is four steps in two folders: step 0, finding and cropping the text, is the app in `0-find-and-crop` (it uses YOLO and needs Python), and steps 1 to 3, reading and checking it, are the three pages in `1-3-read-and-check` (they use an AI model through an API key). Each folder has a README with instructions.
+*editha* is four steps in two parts: **Find & crop** (step 0) is the app in `0-find-and-crop` (it uses YOLO and needs Python), and **Read & check** (steps 1 to 3) is the three pages in `1-3-read-and-check` (they use an AI model through an API key). Each folder has a README with instructions.
 
 | Step | Folder | What it does | In | Out | Needs |
 |---|---|---|---|---|---|
-| **0 · Find & crop** (optional) | [`0-find-and-crop/`](0-find-and-crop/) | A YOLOv8 model finds the text (labels, pages, or any object) in a photo and crops each to its own image. If the pretrained model misses things on a new collection, train a free model with a small number of annotated images. | specimen photos | label crops | Python 3.10+ (one-click installer for macOS and Windows) |
-| **1 · Transcribe** | [`1-3-read-and-check/`](1-3-read-and-check/) | A vision LLM reads each crop: the first reading (parse 1). | label crops | raw text CSV | A browser and an OpenAI or Anthropic API key |
-| **2 · Structure** | [`1-3-read-and-check/`](1-3-read-and-check/) | Sorts the raw text into Darwin Core fields. | raw text CSV | Darwin Core CSV | The same |
+| **0 · Find & crop** (optional) | [`0-find-and-crop/`](0-find-and-crop/) | Finds each label in a photo and saves it as its own picture. A YOLOv8 model finds the text (labels, pages, or any object) in a photo and crops each to its own image. If the pretrained model misses things on a new collection, train a free model with a small number of annotated images. | specimen photos | label crops | Python 3.10+ (one-click installer for macOS and Windows) |
+| **1 · Transcribe** | [`1-3-read-and-check/`](1-3-read-and-check/) | An AI model reads each image and writes down exactly what it says, with no tidying up: the first reading (parse 1). | label crops | raw text CSV | A browser and an OpenAI or Anthropic API key |
+| **2 · Structure** | [`1-3-read-and-check/`](1-3-read-and-check/) | Sorts the text into date, place, collector and so on, in Darwin Core columns. | raw text CSV | Darwin Core CSV | The same |
 | **3 · Check** | [`1-3-read-and-check/`](1-3-read-and-check/) | Flags doubtful records, re-reads them from the image (parses 2 and 3), and lets a human correct what is left. | Darwin Core CSV + crops | checked Darwin Core CSV | The same |
 
 For ledger or notebook pages that hold many records per image, steps 2 and 3 have a **several records per image** version (V.3.1 and V.4.1); see the [read and check README](1-3-read-and-check/README.md#several-records-per-image-ledger-and-notebook-pages).

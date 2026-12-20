@@ -8,6 +8,11 @@ import streamlit as st
 from ultralytics import YOLO
 from ultralytics.utils import LOGGER
 
+# editha logo at the top of the sidebar, linking to the guides (display only)
+st.logo(str(Path(__file__).resolve().parents[1] / "assets" / "editha-lockup.svg"),
+        size="large", link="https://montejo-kovacevich-lab.github.io/editha/label-finder.html",
+        icon_image=str(Path(__file__).resolve().parents[1] / "assets" / "editha-mark.svg"))
+
 current_proj = st.session_state.get("current_project", "No project selected")
 st.info(f"Current project: **{current_proj}**")
 
@@ -17,8 +22,8 @@ DATASET_YAML = PROJECT_ROOT / "data" / "02_yolo_dataset" / "data.yaml"
 RUNS_DIRECTORY = PROJECT_ROOT / "runs" / "detect"
 TRAIN_LOG = PROJECT_ROOT / "runs" / "train_log.txt"
 
-st.title("Step 3 — Train the model")
-st.write("Teach the app to find your objects, using the boxes you drew in Step 2.")
+st.title("Step 0c · Train the model")
+st.write("Teach the app to find your objects, using the boxes you drew in Step 0b.")
 
 with st.container(border=True):
     st.caption(f"Training set: `{DATASET_YAML.relative_to(PROJECT_ROOT)}`")
@@ -47,16 +52,16 @@ if DATASET_YAML.is_file() and ANNOTATIONS_FILE.is_file() \
         and ANNOTATIONS_FILE.stat().st_mtime > DATASET_YAML.stat().st_mtime:
     st.warning(
         "You changed your boxes after the training set was last built. "
-        "Go back to **Step 2** and click **Build training set** before training, "
+        "Go back to **Step 0b** and click **Build training set** before training, "
         "otherwise the app will learn from the old boxes."
     )
 
 if start_training:
     if not DATASET_YAML.is_file():
-        st.error(f"No training set found at: {DATASET_YAML}. Build one in Step 2 first.")
+        st.error(f"No training set found at: {DATASET_YAML}. Build one in Step 0b first.")
         st.stop()
     if ANNOTATIONS_FILE.is_file() and ANNOTATIONS_FILE.stat().st_mtime > DATASET_YAML.stat().st_mtime:
-        st.error("The training set is out of date — build it again in Step 2 first.")
+        st.error("The training set is out of date — build it again in Step 0b first.")
         st.stop()
 
     RUNS_DIRECTORY.mkdir(parents=True, exist_ok=True)

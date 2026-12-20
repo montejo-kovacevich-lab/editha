@@ -7,25 +7,28 @@
 <title>editha guides</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Pinyon+Script&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
 
 <header class="site-head">
-  <a class="wordmark" href="index.html">editha</a>
+  <a class="brand" href="index.html" aria-label="editha, overview"><img class="mk" src="brand/editha-mark.svg" alt=""><img class="mk dk" src="brand/editha-mark-dark.svg" alt=""><img class="wm" src="brand/editha-wordmark.svg" alt=""><img class="wm dk" src="brand/editha-wordmark-light.svg" alt=""></a>
   <nav class="site-nav" aria-label="Main">
     <a href="index.html" aria-current="page">Overview</a>
-    <a href="label-finder.html">Label finder</a>
-    <a href="label-reader.html">Label reader</a>
+    <a href="label-finder.html">Find &amp; crop</a>
+    <a href="label-reader.html">Read &amp; check</a>
     <a href="https://github.com/montejo-kovacevich-lab/editha" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 </header>
 
 <main>
 <section class="hero">
-  <h1 class="script">editha</h1>
+  <h1 class="hero-logo"><img class="mk" src="brand/editha-mark.svg" alt=""><img class="mk dk" src="brand/editha-mark-dark.svg" alt=""><img class="wm" src="brand/editha-wordmark.svg" alt="editha"><img class="wm dk" src="brand/editha-wordmark-light.svg" alt=""></h1>
+  <p class="tagline">crop · transcribe · structure<br>biodiversity data</p>
   <p class="lede">Turn pictures of handwritten and typed labels into a spreadsheet you can search, then check the result before you rely on it.</p>
   <p class="prose">editha is made for museum specimen labels and archive notes. You do not need to write any code. It works with one image per label, and it can also cut labels out of a photo of a whole specimen first.</p>
 </section>
@@ -36,25 +39,25 @@
   <ol class="flow">
     <li class="optional">
       <span class="k">STEP 0 · OPTIONAL</span>
-      <h3>Cut out the labels <span class="j">(object detection and cropping)</span></h3>
+      <h3>Find &amp; crop <span class="j">(object detection and cropping)</span></h3>
       <p>For photos of a whole specimen. The tool finds each label in the photo and saves it as its own picture.</p>
       <span class="where">Runs on your computer. Free.</span>
     </li>
     <li>
       <span class="k">STEP 1</span>
-      <h3>Type up the text <span class="j">(transcription, also called OCR)</span></h3>
+      <h3>Transcribe <span class="j">(also called OCR)</span></h3>
       <p>An AI model reads each label picture and writes down exactly what it says, with no tidying up.</p>
       <span class="where">Runs in your browser. Pay per use.</span>
     </li>
     <li>
       <span class="k">STEP 2</span>
-      <h3>Sort the text into columns <span class="j">(data structuring)</span></h3>
+      <h3>Structure <span class="j">(data structuring)</span></h3>
       <p>The text is split into date, place, collector and so on, using the standard column names for biodiversity data <span class="j">(Darwin Core)</span>.</p>
       <span class="where">Runs in your browser. Pay per use.</span>
     </li>
     <li>
       <span class="k">STEP 3</span>
-      <h3>Check the work <span class="j">(manual checks and re-reads)</span></h3>
+      <h3>Check <span class="j">(manual checks and re-reads)</span></h3>
       <p>You compare values with the label picture. The AI reads again as a second opinion, and every disagreement is flagged for you.</p>
       <span class="where">Runs in your browser. Pay per use.</span>
     </li>
@@ -68,12 +71,12 @@
     <div class="dbox"><span class="tag">I have…</span>
       <h3>Photos of whole specimens</h3>
       <p>Each photo shows the specimen with one or more labels pinned beneath it.</p>
-      <p>Start with the <a href="label-finder.html">label finder</a> to cut the labels out, then go on to the <a href="label-reader.html">label reader</a>.</p>
+      <p>Start with <a href="label-finder.html">step 0, Find &amp; crop</a>, to cut the labels out, then go on to <a href="label-reader.html">steps 1 to 3, Read &amp; check</a>.</p>
     </div>
     <div class="dbox"><span class="tag">I have…</span>
       <h3>One picture per label, or scans of pages</h3>
       <p>Individual label images, notebook pages or ledger scans.</p>
-      <p>Skip the label finder. Go straight to the <a href="label-reader.html">label reader</a>.</p>
+      <p>Skip step 0. Go straight to <a href="label-reader.html">steps 1 to 3, Read &amp; check</a>.</p>
     </div>
   </div>
 </section>
@@ -83,24 +86,24 @@
   <p class="prose">They are kept separate on purpose, because they work very differently.</p>
   <div class="two">
     <div class="dbox"><span class="tag">Step 0</span>
-      <h3>Label finder</h3>
+      <h3>Find &amp; crop</h3>
       <ul>
         <li>Finds labels in a photo and crops them <span class="j">(YOLO object detection)</span>.</li>
         <li>Needs Python, which a double-click installer sets up for you.</li>
         <li>Free to run. Your pictures never leave your computer.</li>
         <li>You can teach it a new kind of label with a small number of examples you draw yourself <span class="j">(annotation and training)</span>.</li>
       </ul>
-      <p><a class="btn" href="label-finder.html">Open the label finder guide</a></p>
+      <p><a class="btn" href="label-finder.html">Open the Find &amp; crop guide</a></p>
     </div>
     <div class="dbox"><span class="tag">Steps 1 to 3</span>
-      <h3>Label reader</h3>
+      <h3>Read &amp; check</h3>
       <ul>
         <li>Three web pages you open in your browser: type up, sort, check.</li>
         <li>Nothing to install.</li>
         <li>Needs an account with OpenAI or Anthropic and a key to use it <span class="j">(API key)</span>. They charge per picture.</li>
         <li>Every setting, prompt and count can be exported for your methods section.</li>
       </ul>
-      <p><a class="btn" href="label-reader.html">Open the label reader guide</a></p>
+      <p><a class="btn" href="label-reader.html">Open the Read &amp; check guide</a></p>
     </div>
   </div>
 </section>
@@ -108,8 +111,8 @@
 <section aria-labelledby="privacy">
   <h2 id="privacy">Your pictures and your privacy</h2>
   <ul class="prose">
-    <li><strong>The label finder</strong> works entirely on your computer.</li>
-    <li><strong>The label reader</strong> sends each picture from your browser straight to the AI company you choose (OpenAI or Anthropic). It goes nowhere else. There is no editha server.</li>
+    <li><strong>Find &amp; crop</strong> works entirely on your computer.</li>
+    <li><strong>Read &amp; check</strong> sends each picture from your browser straight to the AI company you choose (OpenAI or Anthropic). It goes nowhere else. There is no editha server.</li>
     <li>Results, prompts and settings are kept in your browser until you press <em>Start over</em>. They are not uploaded anywhere. Download your files before clearing anything.</li>
     <li>Your key can be remembered in your browser. Leave that off on a shared computer.</li>
   </ul>
@@ -121,7 +124,7 @@
 
 <section aria-labelledby="cost">
   <h2 id="cost">What does it cost?</h2>
-  <p class="prose">The label finder is free. The label reader is charged by the AI company, per picture, so the cost grows with the number of labels. Ways to keep it low:</p>
+  <p class="prose">Find &amp; crop is free. Read &amp; check is charged by the AI company, per picture, so the cost grows with the number of labels. Ways to keep it low:</p>
   <ul class="prose">
     <li><strong>Try 10 labels first.</strong> Every step lets you read just the first or a random few.</li>
     <li><strong>Use the half-price batch option</strong> <span class="j">(Batch API)</span> in step 1 and 2 with OpenAI models. Results come back within 24 hours, and you can close the page meanwhile.</li>
@@ -142,7 +145,7 @@
     <dt>GBIF</dt><dd>The worldwide network that collects and shares records of where and when species were found <span class="j">(Global Biodiversity Information Facility)</span>.</dd>
     <dt>Instructions to the AI</dt><dd>The text sent with each picture that tells the model what to do <span class="j">(prompt)</span>.</dd>
     <dt>First, second and third reading</dt><dd>Step 1 and 2 give the first reading <span class="j">(parse 1)</span>. Step 3 reads the picture again <span class="j">(parse 2)</span> and a third time where the first two agreed <span class="j">(parse 3)</span>.</dd>
-    <dt>Teaching the finder</dt><dd>Drawing boxes on a few pictures so the label finder learns what to look for <span class="j">(annotating, then training a model)</span>.</dd>
+    <dt>Teaching Find &amp; crop</dt><dd>Drawing boxes on a few pictures so Find &amp; crop learns what to look for <span class="j">(annotating, then training a model)</span>.</dd>
     <dt>Cut out</dt><dd>Save the part of a picture inside a box as its own picture <span class="j">(crop)</span>.</dd>
   </dl>
 </section>

@@ -8,9 +8,15 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(
-    page_title="editha label finder",
+    page_title="editha · 0 Find & crop",
+    page_icon=str(Path(__file__).resolve().parent / "assets" / "favicon-32.png"),
     layout="wide"
 )
+
+# editha logo at the top of the sidebar, linking to the guides (display only)
+st.logo(str(Path(__file__).resolve().parent / "assets" / "editha-lockup.svg"),
+        size="large", link="https://montejo-kovacevich-lab.github.io/editha/label-finder.html",
+        icon_image=str(Path(__file__).resolve().parent / "assets" / "editha-mark.svg"))
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -162,13 +168,8 @@ if projects:
 # ---------------------------------------------------------------------------
 
 st.divider()
-st.markdown(
-    "<h1 style=\"font-family: 'Snell Roundhand', 'Brush Script MT', 'Segoe Script', "
-    "'Apple Chancery', cursive; font-weight: 400; font-size: 3.2rem; margin-bottom: 0;\">"
-    "editha</h1>"
-    "<p style='margin-top: 0; opacity: 0.7;'>label finder and cropper</p>",
-    unsafe_allow_html=True,
-)
+# About: the step name used across editha (website, README, paper)
+st.markdown("### Step 0 · Find & crop")
 st.markdown("""
 This app finds the things you care about inside a set of images and cuts them out,
 one image per object, ready for the next step.
@@ -177,13 +178,14 @@ You teach it what to look for by drawing boxes on a handful of images first, so 
 can learn to find anything that looks reasonably consistent — specimen labels, pages
 of a book, signs, forms, plant tags.
 
-## How it works
+The pages in the sidebar run in order:
 
-### Finding and cutting out
-1. **Upload** — bring in a handful of images to learn from
-2. **Annotate** — draw a box around each object you want it to find
-3. **Train** — the app learns what to look for from your boxes
-4. **Predict** — see what it finds, so you can check it got it right
-5. **Crop** — cut out everything it found, one image per object
+- **0a · Upload**: bring in a handful of images to learn from
+- **0b · Annotate**: draw a box around each object you want it to find
+- **0c · Train**: the app learns what to look for from your boxes
+- **0d · Predict**: see what it finds, so you can check it got it right
+- **0e · Crop**: cut out everything it found, one image per object
+
+The crops then go to **step 1 · Transcribe**, in the `1-3-read-and-check` folder.
 
 """)

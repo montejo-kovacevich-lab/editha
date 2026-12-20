@@ -7,6 +7,11 @@ from ultralytics import YOLO
 
 from backend.folder_picker import browse_input
 
+# editha logo at the top of the sidebar, linking to the guides (display only)
+st.logo(str(Path(__file__).resolve().parents[1] / "assets" / "editha-lockup.svg"),
+        size="large", link="https://montejo-kovacevich-lab.github.io/editha/label-finder.html",
+        icon_image=str(Path(__file__).resolve().parents[1] / "assets" / "editha-mark.svg"))
+
 current_proj = st.session_state.get("current_project", "No project selected")
 st.info(f"Current project: **{current_proj}**")
 
@@ -24,11 +29,11 @@ def find_latest_best_model() -> Path | None:
 best_model = find_latest_best_model()
 saved_source = st.session_state.get("prediction_source_directory")
 
-st.title("Step 5 — Crop")
+st.title("Step 0e · Crop")
 st.write("Cut out every object the model is confident about, saving each as its own image.")
 
 if best_model is None:
-    st.warning("No trained `best.pt` model was found. Complete Step 3 first.")
+    st.warning("No trained `best.pt` model was found. Complete Step 0c first.")
     st.caption(f"Looked in: `{RUNS_DIRECTORY}`")
     manual = browse_input(
         "…or choose a best.pt file yourself",
@@ -53,7 +58,7 @@ with st.container(border=True):
         state_key="crop_source_directory",
         default=saved_source,
         prompt="Choose the folder of images to crop",
-        help="Defaults to the folder you chose in Step 1.",
+        help="Defaults to the folder you chose in Step 0a.",
     )
 
     with st.form("crop_form"):

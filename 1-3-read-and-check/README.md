@@ -14,7 +14,7 @@ The museum specimen label version of the three steps that use an AI model (a vis
 
 Step 1 gives the first reading of each label (parse 1). Step 3 flags doubtful records, re-reads them from the image (parses 2 and 3), reports how often the readings agree, and lets you correct what is left by hand.
 
-**GBIF-ready output.** Step 2 names its columns with Darwin Core terms, the standard GBIF uses, so the finished spreadsheet needs no renaming. Before publishing, add the fields that are not on a label (such as `occurrenceID` and `basisOfRecord`) and remove the helper columns (`Tags`, `.parse1`, `.parse2`, `.source`). See [Getting data into GBIF](../README.md#getting-data-into-gbif).
+**GBIF-ready output.** Step 2 names its columns with Darwin Core terms, the standard GBIF uses, so the finished spreadsheet needs no renaming. Before publishing, add the fields that are not on a label (such as `occurrenceID` and `basisOfRecord`) and remove the helper columns (`Tags`, `.parse1`, `.parse2`, `.source`). See [Getting data into GBIF](https://montejo-kovacevich-lab.github.io/editha/label-reader.html#gbif).
 
 ## Several records per image (ledger and notebook pages)
 

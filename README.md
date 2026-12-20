@@ -2,42 +2,38 @@
 
 *crop · transcribe · structure biodiversity data*
 
-**Turn pictures of handwritten and typed text into a spreadsheet you can search, then check the result before you rely on it.**
+**Turn pictures of handwritten and typed text into a spreadsheet you can search, then check the result before you rely on it.** Specimen labels, field notebooks, ledgers, or any other text in an image. No coding needed.
 
-A no-code pipeline in four steps: **0 · Find & crop**, **1 · Transcribe**, **2 · Structure**, **3 · Check**. It uses YOLO to find the text in a photo and a vision-language model, through an API key, to read and structure it.
+**Step-by-step guides: [montejo-kovacevich-lab.github.io/editha](https://montejo-kovacevich-lab.github.io/editha/)**
 
-*editha* works on any text: labels, ledgers, notebooks, forms, signs. It will have modules specialised for **museum specimen labels** and **biodiversity archives**, plus one more **open-ended** module for any other kind of text.
+## 1. Download
 
-The structured output is built to be **GBIF-ready**: its columns use Darwin Core, the standard that GBIF (the Global Biodiversity Information Facility) uses for specimen records. See [Getting data into GBIF](#getting-data-into-gbif) below.
+1. **[Click here to download editha (ZIP file)](https://github.com/montejo-kovacevich-lab/editha/archive/refs/heads/main.zip)**.
+   (Or, on this page, click the green **Code** button, then **Download ZIP**.)
+2. **Unzip it.** On a Mac, double-click the ZIP file. On Windows, right-click it and choose **Extract All**.
+3. Move the folder it makes, **`editha-main`**, somewhere you will find it again, such as Documents.
 
-It is aimed at people who can't code. Nothing is uploaded anywhere except directly from your browser to OpenAI or Anthropic.
+Inside are two folders, one for each part of editha.
 
-## Guides
+## 2. Use it
 
-**Start here: [the *editha* guides](https://montejo-kovacevich-lab.github.io/editha/)**. Plain-language instructions for what *editha* does and how to run each part: an [overview](https://montejo-kovacevich-lab.github.io/editha/), a [Find & crop guide](https://montejo-kovacevich-lab.github.io/editha/label-finder.html) (step 0) and a [Read & check guide](https://montejo-kovacevich-lab.github.io/editha/label-reader.html) (steps 1 to 3).
+| Step | What it does | Where | How to start it |
+|---|---|---|---|
+| **0 · Find & crop** *(optional)* | Finds each piece of text in a photo (for example the labels under a pinned specimen) and saves it as its own picture. | `0-find-and-crop` | Install Python once, then double-click the installer in `install_mac` or `install_windows`. [Guide](https://montejo-kovacevich-lab.github.io/editha/label-finder.html) |
+| **1 · Transcribe** | An AI model writes down exactly what each picture says. | `1-3-read-and-check` | Double-click `1-transcribe-ocr-V.3.0.html`. It opens in your browser. [Guide](https://montejo-kovacevich-lab.github.io/editha/label-reader.html) |
+| **2 · Structure** | Sorts the text into columns: date, place, collector and so on. | `1-3-read-and-check` | Double-click `2-data-structuring-V.3.0.html`. |
+| **3 · Check** | Flags doubtful values, reads them again, and you correct what is left. | `1-3-read-and-check` | Double-click `3-manual-checks-reruns-V.4.0.html`. |
 
-## The pipeline
+- **Skip step 0** if you already have one picture per label, page or item.
+- **Steps 1 to 3 need a key** from OpenAI or Anthropic (an API key). They charge a small amount per picture. Try 10 pictures first.
+- **Several records on one page** (ledgers, notebooks)? Use the `V.3.1` and `V.4.1` files for steps 2 and 3.
+- The instructions to the AI in this version are set up for specimen labels. You can change them for other kinds of text.
 
-*editha* is four steps in two parts: **Find & crop** (step 0) is the app in `0-find-and-crop` (it uses YOLO and needs Python), and **Read & check** (steps 1 to 3) is the three pages in `1-3-read-and-check` (they use an AI model through an API key). Each folder has a README with instructions.
+## 3. Your data
 
-| Step | Folder | What it does | In | Out | Needs |
-|---|---|---|---|---|---|
-| **0 · Find & crop** (optional) | [`0-find-and-crop/`](0-find-and-crop/) | Finds each label in a photo and saves it as its own picture. A YOLOv8 model finds the text (labels, pages, or any object) in a photo and crops each to its own image. If the pretrained model misses things on a new collection, train a free model with a small number of annotated images. | specimen photos | label crops | Python 3.10+ (one-click installer for macOS and Windows) |
-| **1 · Transcribe** | [`1-3-read-and-check/`](1-3-read-and-check/) | An AI model reads each image and writes down exactly what it says, with no tidying up: the first reading (parse 1). | label crops | raw text CSV | A browser and an OpenAI or Anthropic API key |
-| **2 · Structure** | [`1-3-read-and-check/`](1-3-read-and-check/) | Sorts the text into date, place, collector and so on, in Darwin Core columns. | raw text CSV | Darwin Core CSV | The same |
-| **3 · Check** | [`1-3-read-and-check/`](1-3-read-and-check/) | Flags doubtful records, re-reads them from the image (parses 2 and 3), and lets a human correct what is left. | Darwin Core CSV + crops | checked Darwin Core CSV | The same |
+- Step 0 runs on your computer. Steps 1 to 3 send each picture from your browser straight to OpenAI or Anthropic, and nowhere else.
+- The result is a spreadsheet (CSV) with standard [Darwin Core](https://dwc.tdwg.org/) column names, ready for **GBIF**. Before publishing, add the columns that are not on the label (such as `occurrenceID` and `basisOfRecord`) and remove the helper columns (`Tags`, `.parse1`, `.parse2`, `.source`). [More on GBIF](https://montejo-kovacevich-lab.github.io/editha/label-reader.html#gbif).
 
-For ledger or notebook pages that hold many records per image, steps 2 and 3 have a **several records per image** version (V.3.1 and V.4.1); see the [read and check README](1-3-read-and-check/README.md#several-records-per-image-ledger-and-notebook-pages).
+---
 
-Step 0 runs on your own computer. Only the label crops go to the API, directly from your browser to OpenAI or Anthropic. Skip step 0 if you already have images of individual labels, notebook pages or ledger scans.
-
-The pages for steps 1 to 3 in this version are tuned for **museum specimen labels**. Modules for biodiversity archives and a more open-ended module are planned.
-
-## Getting data into GBIF
-
-The columns editha produces are named with [Darwin Core](https://dwc.tdwg.org/) terms (for example `eventDate`, `locality`, `recordedBy`), which is the standard GBIF uses. So you do not have to rename anything to publish. Before you upload, two things are usually left for you to do:
-
-- **Add the fields that are not on the label.** GBIF requires a few things that labels rarely carry, such as a unique identifier for each record (`occurrenceID`) and the type of record (`basisOfRecord`). Add them as new columns in a spreadsheet program, since the AI can only read what is printed on the label. Check [GBIF's current requirements](https://www.gbif.org/publishing-data) for the full list.
-- **Remove the helper columns.** The files include extra columns for checking, such as `Tags`, `.parse1`, `.parse2` and `.source`. They are not Darwin Core, so leave them out of what you publish.
-
-editha does not publish anything to GBIF for you. You upload the finished spreadsheet yourself, for example through your institution's data publisher or a GBIF publishing tool.
+Technical details: [`0-find-and-crop/README.md`](0-find-and-crop/README.md) and [`1-3-read-and-check/README.md`](1-3-read-and-check/README.md).

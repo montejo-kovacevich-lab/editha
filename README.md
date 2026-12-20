@@ -2,6 +2,8 @@
 
 *crop · transcribe · structure biodiversity data*
 
+By Christina Panagaki, Bianca Sarcani and Gabriela Montejo-Kovacevich.
+
 **Turn pictures of handwritten and typed text into a spreadsheet you can search, then check the result before you rely on it.** Specimen labels, field notebooks, ledgers, or any other text in an image. No coding needed.
 
 **Step-by-step guides: [montejo-kovacevich-lab.github.io/editha](https://montejo-kovacevich-lab.github.io/editha/)**
@@ -33,10 +35,6 @@ Inside are two folders, one for each part of editha.
 
 - Step 0 runs on your computer. Steps 1 to 3 send each picture from your browser straight to OpenAI or Anthropic, and nowhere else.
 - The result is a spreadsheet (CSV) with standard [Darwin Core](https://dwc.tdwg.org/) column names, ready for **GBIF**. Before publishing, add the columns that are not on the label (such as `occurrenceID` and `basisOfRecord`) and remove the helper columns (`Tags`, `.parse1`, `.parse2`, `.source`). [More on GBIF](https://montejo-kovacevich-lab.github.io/editha/label-reader.html#gbif).
-
-## Authors
-
-Christina Panagaki, Bianca Sarcani and Gabriela Montejo-Kovacevich.
 
 ---
 

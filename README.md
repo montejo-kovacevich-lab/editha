@@ -2,7 +2,7 @@
 
 *crop · transcribe · structure biodiversity data*
 
-**Turn pictures of handwritten and typed labels into a spreadsheet you can search, then check the result before you rely on it.**
+**Turn pictures of handwritten and typed text into a spreadsheet you can search, then check the result before you rely on it.**
 
 A no-code pipeline in four steps: **0 · Find & crop**, **1 · Transcribe**, **2 · Structure**, **3 · Check**. It uses YOLO to find the text in a photo and a vision-language model, through an API key, to read and structure it.
 

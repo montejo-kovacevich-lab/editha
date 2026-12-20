@@ -1,4 +1,6 @@
-<h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/editha-wordmark-light.svg"><img src="docs/editha-wordmark.svg" alt="editha" height="72"></picture></h1>
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/editha-lockup-dark.svg"><img src="docs/brand/editha-lockup.svg" alt="editha" height="96"></picture></h1>
+
+*crop · transcribe · structure biodiversity data*
 
 **Turn pictures of handwritten and typed labels into a spreadsheet you can search, then check the result before you rely on it.**
 

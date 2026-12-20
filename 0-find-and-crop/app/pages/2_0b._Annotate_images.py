@@ -23,9 +23,10 @@ from backend.dataset import (
 )
 from backend.images import exif_orientation, load_rgb, make_display_image, raw_to_upright_box
 
-# editha wordmark at the top of the sidebar, linking to the guides (display only)
-st.logo(str(Path(__file__).resolve().parents[1] / "assets" / "editha-wordmark.svg"),
-        size="large", link="https://montejo-kovacevich-lab.github.io/editha/label-finder.html")
+# editha logo at the top of the sidebar, linking to the guides (display only)
+st.logo(str(Path(__file__).resolve().parents[1] / "assets" / "editha-lockup.svg"),
+        size="large", link="https://montejo-kovacevich-lab.github.io/editha/label-finder.html",
+        icon_image=str(Path(__file__).resolve().parents[1] / "assets" / "editha-mark.svg"))
 
 current_proj = st.session_state.get("current_project", "No project selected")
 st.info(f"Current project: **{current_proj}**")

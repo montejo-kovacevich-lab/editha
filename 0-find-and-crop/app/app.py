@@ -9,12 +9,14 @@ import streamlit as st
 
 st.set_page_config(
     page_title="editha · 0 Find & crop",
+    page_icon=str(Path(__file__).resolve().parent / "assets" / "favicon-32.png"),
     layout="wide"
 )
 
-# editha wordmark at the top of the sidebar, linking to the guides (display only)
-st.logo(str(Path(__file__).resolve().parent / "assets" / "editha-wordmark.svg"),
-        size="large", link="https://montejo-kovacevich-lab.github.io/editha/label-finder.html")
+# editha logo at the top of the sidebar, linking to the guides (display only)
+st.logo(str(Path(__file__).resolve().parent / "assets" / "editha-lockup.svg"),
+        size="large", link="https://montejo-kovacevich-lab.github.io/editha/label-finder.html",
+        icon_image=str(Path(__file__).resolve().parent / "assets" / "editha-mark.svg"))
 
 # ---------------------------------------------------------------------------
 # Paths

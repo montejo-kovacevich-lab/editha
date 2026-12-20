@@ -7,6 +7,10 @@ import streamlit as st
 
 from backend.folder_picker import browse_input
 
+# editha wordmark at the top of the sidebar, linking to the guides (display only)
+st.logo(str(Path(__file__).resolve().parents[1] / "assets" / "editha-wordmark.svg"),
+        size="large", link="https://montejo-kovacevich-lab.github.io/editha/label-finder.html")
+
 current_proj = st.session_state.get("current_project", "No project selected")
 st.info(f"Current project: **{current_proj}**")
 
@@ -16,7 +20,7 @@ DATA_FOLDER = PROJECT_ROOT / "data" / "01_train_val_subset"
 if current_proj != "No project selected":
     os.makedirs(DATA_FOLDER, exist_ok=True)
 
-st.title("Step 1 — Upload images")
+st.title("Step 0a · Upload images")
 
 col1, col2=st.columns(2)
 
@@ -60,7 +64,7 @@ if st.button("Import images"):
         st.error("That folder does not exist.")
         st.stop()
 
-    # Keep the original directory available as the prediction source in Step 4.
+    # Keep the original directory available as the prediction source in Step 0d.
     st.session_state["prediction_source_directory"] = str(
         Path(image_dir).expanduser().resolve()
     )
@@ -89,7 +93,7 @@ if st.button("Import images"):
     selected = random.sample(image_files, n_images)
 
     # Importing again replaces the earlier set: remove the images brought in before,
-    # the boxes drawn on them and the training set built from them, so Step 2 only
+    # the boxes drawn on them and the training set built from them, so Step 0b only
     # shows the new images. Your original files are never touched.
     for old in DATA_FOLDER.iterdir():
         if old.is_file():
@@ -106,5 +110,5 @@ if st.button("Import images"):
         progress.progress(i / n_images)
 
     st.success(f"Imported {n_images} random images!")
-    st.info("Continue to Step 2.")
+    st.info("Continue to Step 0b.")
 

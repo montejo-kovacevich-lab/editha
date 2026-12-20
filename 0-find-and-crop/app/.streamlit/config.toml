@@ -1,2 +1,13 @@
 [browser]
 gatherUsageStats = false
+
+# editha look: the same colours and font as the guides site and the read-and-check pages.
+# Display only; it has no effect on detection or cropping.
+[theme]
+base = "light"
+primaryColor = "#0a6c8c"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f4f6"
+textColor = "#15202b"
+font = "Public Sans:https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap, sans-serif"
+baseRadius = "small"

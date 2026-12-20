@@ -1,4 +1,4 @@
-"""A small drawing component for Step 2 (Annotate).
+"""A small drawing component for Step 0b (Annotate).
 
 It shows one image and lets the user draw, move, resize and delete boxes. It sends
 its boxes to Python after every change (not only when a button is pressed), so the

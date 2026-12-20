@@ -6,6 +6,10 @@ from ultralytics import YOLO
 
 from backend.folder_picker import browse_input
 
+# editha wordmark at the top of the sidebar, linking to the guides (display only)
+st.logo(str(Path(__file__).resolve().parents[1] / "assets" / "editha-wordmark.svg"),
+        size="large", link="https://montejo-kovacevich-lab.github.io/editha/label-finder.html")
+
 current_proj = st.session_state.get("current_project", "No project selected")
 st.info(f"Current project: **{current_proj}**")
 
@@ -26,11 +30,11 @@ best_model = find_latest_best_model()
 saved_source = st.session_state.get("prediction_source_directory")
 
 
-st.title("Step 4 — Predict")
+st.title("Step 0d · Predict")
 st.write("See what the trained model finds, so you can check it works before cutting anything out.")
 
 if best_model is None:
-    st.warning("No trained `best.pt` model was found. Complete Step 3 first.")
+    st.warning("No trained `best.pt` model was found. Complete Step 0c first.")
     st.caption(f"Looked in: `{RUNS_DIRECTORY}`")
     manual = browse_input(
         "…or choose a best.pt file yourself",
@@ -54,7 +58,7 @@ with st.container(border=True):
         state_key="predict_source_directory",
         default=saved_source,
         prompt="Choose the folder of images to search",
-        help="Defaults to the folder you chose in Step 1. You can change it here.",
+        help="Defaults to the folder you chose in Step 0a. You can change it here.",
     )
 
     # No form left to submit: the only field moved out so Browse could sit

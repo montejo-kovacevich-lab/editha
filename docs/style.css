@@ -56,19 +56,17 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--box); outline-
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: .25rem 2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line);
 }
-/* logo: mark + wordmark; in dark mode the wordmark turns light and the mark sits on a white tile */
+/* logo: mark + wordmark; dark mode swaps in the light-ink versions (.dk) */
 .brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; align-self: center; }
 .brand .mk { height: 2.6rem; width: auto; }
 .brand .wm { height: 1.75rem; width: auto; }
 .dk { display: none; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .wm:not(.dk) { display: none; }
-  :root:not([data-theme="light"]) .wm.dk { display: block; }
-  :root:not([data-theme="light"]) .mk { background: #fff; border-radius: 10px; padding: 4px 6px; }
+  :root:not([data-theme="light"]) :is(.brand, .hero-logo) img:not(.dk) { display: none; }
+  :root:not([data-theme="light"]) :is(.brand, .hero-logo) img.dk { display: block; }
 }
-:root[data-theme="dark"] .wm:not(.dk) { display: none; }
-:root[data-theme="dark"] .wm.dk { display: block; }
-:root[data-theme="dark"] .mk { background: #fff; border-radius: 10px; padding: 4px 6px; }
+:root[data-theme="dark"] :is(.brand, .hero-logo) img:not(.dk) { display: none; }
+:root[data-theme="dark"] :is(.brand, .hero-logo) img.dk { display: block; }
 .site-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-size: .95rem; }
 .site-nav a { color: var(--muted); text-decoration: none; padding: .35rem 0; border-bottom: 2px solid transparent; }
 .site-nav a:hover { color: var(--ink); }

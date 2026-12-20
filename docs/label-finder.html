@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>editha label finder guide</title>
+<title>editha · Find &amp; crop guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Pinyon+Script&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,8 +17,8 @@
   <a class="wordmark" href="index.html">editha</a>
   <nav class="site-nav" aria-label="Main">
     <a href="index.html">Overview</a>
-    <a href="label-finder.html" aria-current="page">Label finder</a>
-    <a href="label-reader.html">Label reader</a>
+    <a href="label-finder.html" aria-current="page">Find &amp; crop</a>
+    <a href="label-reader.html">Read &amp; check</a>
     <a href="https://github.com/montejo-kovacevich-lab/editha" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 </header>
@@ -38,14 +38,14 @@
 
 <main class="guide-body">
 <p class="eyebrow">Step 0 · optional</p>
-<h1>Label finder <span class="j">(YOLO label detection and cropping)</span></h1>
+<h1>Find &amp; crop <span class="j">(YOLO label detection and cropping)</span></h1>
 <p class="lede">Finds labels in a photo and saves each one as its own picture. It can find anything that looks reasonably consistent, such as pages of a book, signs, forms or plant tags.</p>
 
 <h2 id="what">What it does</h2>
 <p class="prose">You show the tool what to look for by drawing boxes around the labels on a handful of photos. It learns from those examples <span class="j">(annotation, then training a YOLO model)</span> and then finds the labels in all your other photos <span class="j">(prediction)</span> and cuts them out <span class="j">(cropping)</span>. Each cut-out is saved as <span class="f">&lt;specimen&gt;_label_01.png</span>, <span class="f">&lt;specimen&gt;_label_02.png</span> and so on.</p>
 <div class="callout prose">
   <strong class="t">You may not need this tool</strong>
-  <p>If you already have one picture per label, or you are working from notebook pages or ledger scans, skip it and go to the <a href="label-reader.html">label reader</a>.</p>
+  <p>If you already have one picture per label, or you are working from notebook pages or ledger scans, skip it and go straight to <a href="label-reader.html">steps 1 to 3, Read &amp; check</a>.</p>
 </div>
 <p class="prose">It is free to use. It runs on your computer and your pictures are never sent anywhere. The tool only copies your pictures. Your originals are never changed.</p>
 
@@ -105,7 +105,7 @@
 
 <p class="prose">Then work through the five pages in the left-hand sidebar, <strong>in order</strong>. Let each one finish before you start the next.</p>
 
-<ol class="steps">
+<ol class="steps sub">
   <li>
     <h3>Upload images <span class="j">(bring in a training set)</span></h3>
     <p>Choose the folder with your photos, either by typing its location or with the <em>Browse…</em> button. The photos must be <strong>JPG, JPEG, PNG, TIF or TIFF</strong> files. Only files directly inside that folder are used, so sub-folders and other file types are skipped. Pick how many to bring in. That many are chosen at random and copied into the project. Importing again <strong>replaces</strong> the earlier set, along with any boxes you drew on it. About 20 to 50 is a good start. Use more if the labels vary a lot or are complicated. About 20% are held back automatically so the tool can test itself <span class="j">(validation set)</span>.</p>
@@ -153,11 +153,11 @@
 <table>
   <thead><tr><th>Folder</th><th>What is in it</th></tr></thead>
   <tbody>
-    <tr><td><span class="f">data/01_train_val_subset</span></td><td>The photos brought in at step 1</td></tr>
-    <tr><td><span class="f">data/annotations.json</span></td><td>The boxes you drew at step 2</td></tr>
-    <tr><td><span class="f">data/02_yolo_dataset</span></td><td>The training set built at step 2</td></tr>
-    <tr><td><span class="f">data/03_prediction_preview</span></td><td>Previews from step 4</td></tr>
-    <tr><td><strong><span class="f">data/04_cropping_result</span></strong></td><td><strong>The cut-out labels from step 5. This is the folder you take to the label reader.</strong></td></tr>
+    <tr><td><span class="f">data/01_train_val_subset</span></td><td>The photos brought in at step 0a</td></tr>
+    <tr><td><span class="f">data/annotations.json</span></td><td>The boxes you drew at step 0b</td></tr>
+    <tr><td><span class="f">data/02_yolo_dataset</span></td><td>The training set built at step 0b</td></tr>
+    <tr><td><span class="f">data/03_prediction_preview</span></td><td>Previews from step 0d</td></tr>
+    <tr><td><strong><span class="f">data/04_cropping_result</span></strong></td><td><strong>The cut-out labels from step 0e. This is the folder you take to step 1, Transcribe.</strong></td></tr>
   </tbody>
 </table>
 </div>
@@ -185,7 +185,7 @@
 </details>
 <details>
   <summary>It misses labels, or finds things that are not labels</summary>
-  <p>Add more example photos at step 1, especially ones where it went wrong. Draw boxes on them, build the training set again and train again. For missed labels you can also lower the minimum confidence when cropping.</p>
+  <p>Add more example photos at step 0a, especially ones where it went wrong. Draw boxes on them, build the training set again and train again. For missed labels you can also lower the minimum confidence when cropping.</p>
 </details>
 <details>
   <summary>I want to update to a newer version</summary>
@@ -193,7 +193,7 @@
 </details>
 
 <div class="next">
-  <a class="btn" href="label-reader.html">Next: read the text with the label reader</a>
+  <a class="btn" href="label-reader.html">Next: steps 1 to 3, Read &amp; check</a>
   <a class="btn ghost" href="index.html">Back to overview</a>
 </div>
 </main>

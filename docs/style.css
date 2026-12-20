@@ -166,6 +166,8 @@ li { margin-bottom: .4rem; }
 .steps > li:last-child::after { display: none; }
 .steps > li > :first-child { margin-top: 0; }
 .steps h3 { margin: 0 0 .3rem; font-size: 1.1rem; }
+/* Find & crop sub-steps are 0a to 0e, so 'step 1' always means Transcribe */
+.steps.sub > li::before { content: "0" counter(s, lower-alpha); font-size: .85rem; }
 .steps p:last-child, .steps ul:last-child { margin-bottom: 0; }
 
 /* ---------- tables, details ---------- */

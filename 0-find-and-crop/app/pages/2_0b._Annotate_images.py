@@ -24,7 +24,7 @@ from backend.dataset import (
 from backend.images import exif_orientation, load_rgb, make_display_image, raw_to_upright_box
 
 # editha logo at the top of the sidebar, linking to the guides (display only)
-st.logo(str(Path(__file__).resolve().parents[1] / "assets" / "editha-lockup.svg"),
+st.logo(str(Path(__file__).resolve().parents[1] / "assets" / "editha-logo-horizontal.svg"),
         size="large", link="https://montejo-kovacevich-lab.github.io/editha/label-finder.html",
         icon_image=str(Path(__file__).resolve().parents[1] / "assets" / "editha-mark.svg"))
 

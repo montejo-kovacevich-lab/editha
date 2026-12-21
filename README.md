@@ -1,4 +1,4 @@
-<h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/editha-lockup-dark.svg"><img src="docs/brand/editha-lockup.svg" alt="editha" height="96"></picture></h1>
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/editha-logo-horizontal-dark.svg"><img src="docs/brand/editha-logo-horizontal.svg" alt="editha" height="96"></picture></h1>
 
 *crop · transcribe · structure biodiversity data*
 

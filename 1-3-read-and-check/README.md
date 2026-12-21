@@ -6,13 +6,14 @@ The museum specimen label version of the three steps that use an AI model (a vis
 
 | File | Step | Input | Output |
 |---|---|---|---|
-| `1-transcribe-ocr-V.3.0.html` | 1. Transcribe | Folder of label images (the crops from [step 0](../0-find-and-crop/), or images you already have) | CSV: `Specimen.image, Image.name, Segments, Model` |
-| `2-data-structuring-V.3.0.html` | 2. Structure | Step 1 CSV | Darwin Core CSV plus a `Tags` column |
+| `1-transcribe-ocr-V.5.2.html` | 1. Transcribe | Folder of label images (the crops from [step 0](../0-find-and-crop/), or images you already have) | CSV: `Specimen.image, Image.name, Segments, Model, Original.px, Sent.px` |
+| `2-data-structuring-V.3.2.html` | 2. Structure | Step 1 CSV | Darwin Core CSV plus `Model` and `Tags` columns. *Records per image* sets the rows: one per label, one per specimen (all its labels sent together; adds `Labels`), or several per page (ledgers; adds `Record.no`) |
 | `3-manual-checks-reruns-V.4.0.html` | 3. Check | Step 2 CSV, folder of crops, optional specimen photos | Checked CSV (*Save checked CSV*), Parse 2/3 CSVs, comparison CSV, run info |
-| `2-data-structuring-V.3.1.html` | 2. Structure, **several records per image** | Step 1 CSV (one row per page) | Darwin Core CSV with **one row per record** (adds `Record.no`) |
-| `3-manual-checks-reruns-V.4.1.html` | 3. Check, **several records per image** | The V.3.1 CSV (has `Record.no`), folder of page images | The same outputs, one row per record; comparison CSV adds `Record.no` and the identifier column |
+| `3-manual-checks-reruns-V.4.1.html` | 3. Check, **several records per image** | The step 2 CSV made with *Several* (has `Record.no`), folder of page images | The same outputs, one row per record; comparison CSV adds `Record.no` and the identifier column |
 
-Step 1 gives the first reading of each label (parse 1). Step 3 flags doubtful records, re-reads them from the image (parses 2 and 3), reports how often the readings agree, and lets you correct what is left by hand.
+Step 1 gives the first reading of each label (parse 1).
+
+With *One per specimen* in step 2, `Image.name` is the specimen, not a label image, so in step 3 choose the folder of whole-specimen photos as the image folder (they are matched by name). `prompts/structuring-one-per-specimen-NHM.txt` is a prompt written for that mode (NHM London Lepidoptera); load it with *Load prompt*. Changes in this version: [CHANGES-V.5.2-V.3.2.md](CHANGES-V.5.2-V.3.2.md). Step 3 flags doubtful records, re-reads them from the image (parses 2 and 3), reports how often the readings agree, and lets you correct what is left by hand.
 
 **GBIF-ready output.** Step 2 names its columns with Darwin Core terms, the standard GBIF uses, so the finished spreadsheet needs no renaming. Before publishing, add the fields that are not on a label (such as `occurrenceID` and `basisOfRecord`) and remove the helper columns (`Tags`, `.parse1`, `.parse2`, `.source`). See [Getting data into GBIF](https://montejo-kovacevich-lab.github.io/editha/label-reader.html#gbif).
 

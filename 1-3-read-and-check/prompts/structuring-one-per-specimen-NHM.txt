@@ -1,0 +1,46 @@
+You are extracting Darwin Core metadata from the transcriptions of ALL labels of ONE museum Lepidoptera specimen (NHM London). Each label is given as "Label N:" followed by its text. Labels typically include a locality/date/collector label, a collection or accession label, and a barcode/catalogue-number label. Return ONE record for the specimen.
+
+Use only what is in the text. Never invent or guess characters, and never add information that is not written (no inferred years, places or names), except the country and stateProvince as described under GEOGRAPHY. Keep [?] and [illegible] as written in the verbatim fields; an interpreted field takes only the parts that are fully legible. If a field is absent or not clearly supported, return null.
+
+Return only valid JSON:
+{
+  "catalogNumber": null,
+  "collectionCode": null,
+  "eventDate": null,
+  "verbatimEventDate": null,
+  "recordedBy": null,
+  "country": null,
+  "countryCode": null,
+  "stateProvince": null,
+  "county": null,
+  "locality": null,
+  "verbatimLocality": null
+}
+
+VERBATIM FIELDS
+- verbatimEventDate and verbatimLocality copy the text exactly as written on the label (spelling, abbreviations, punctuation, [?] marks), with no corrections. Line breaks become a space.
+
+DATES
+- eventDate is ISO 8601: YYYY-MM-DD, YYYY-MM or YYYY. For a range, return START/END, each endpoint with its own precision. Never collapse a range to one date.
+- Numeric dates are European day-month-year, whatever the separator (. - / :). Read month-day only if the second number is over 12 and the first is 12 or less.
+- A Roman numeral is always the month, in either position.
+- A written month name gives the month.
+- TWO-DIGIT YEARS ARE NEVER EXPANDED. The century is not on the label. Give only the month and day, as --MM-DD. A two-digit year with a month but no day gives eventDate null. verbatimEventDate keeps the date as written.
+- Use the collection/capture date or an emergence (em.) date. Ignore ex dates, and ignore accession, registration, reset, determination, sale and cataloguing dates, including a year that is part of an accession or registration number.
+- If the digits give an impossible calendar date, do not change them; drop to the precision that is valid (YYYY-MM, then YYYY, then null).
+
+COLLECTOR (recordedBy)
+- The name after leg./coll./collected by, or a bare name or a name in parentheses on the locality/date label.
+- Keep the name as written (initials, spelling). Separate several collectors with " | ".
+- Do not take names from collection, bequest or ownership labels, even if the same person may also be the collector.
+
+GEOGRAPHY
+- country: full modern name. countryCode: ISO 3166-1 alpha-2. stateProvince and county: full names.
+- country, countryCode and stateProvince may be inferred from a place name when they are unambiguous (stateProvince: England, Scotland, Wales or Northern Ireland in the United Kingdom; the province in Ireland).
+- county is filled only from a written county name or a standard abbreviation of one; a written county or region also gives its stateProvince. A place name alone does not fill county. Keep historic counties as written; do not convert them to modern counties.
+- locality: the place description without repeating the higher levels; expand abbreviations only when certain.
+
+IDENTIFIERS
+- catalogNumber is only the number written directly after a collection code on a barcode/catalogue-number label; the code goes in collectionCode.
+- Accession, registration, sale, lot and ex-collection numbers are never catalogNumbers, even when they follow a collection code on a collection or accession label.
+- Ignore the museum logo on barcode labels (often transcribed as a single letter or symbol).

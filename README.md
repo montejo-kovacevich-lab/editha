@@ -24,11 +24,11 @@ Inside are two folders, one for each part of editha.
 | **0 · Find & crop** *(optional)* | Finds each piece of text in a photo (for example the labels under a pinned specimen) and saves it as its own picture. | `0-find-and-crop` | Install Python once, then double-click the installer in `install_mac` or `install_windows`. [Guide](https://montejo-kovacevich-lab.github.io/editha/label-finder.html) |
 | **1 · Transcribe** | An AI model writes down exactly what each picture says. | `1-3-read-and-check` | Double-click `1-transcribe-ocr-V.5.2.html`. It opens in your browser. [Guide](https://montejo-kovacevich-lab.github.io/editha/label-reader.html) |
 | **2 · Structure** | Sorts the text into columns: date, place, collector and so on. | `1-3-read-and-check` | Double-click `2-data-structuring-V.3.2.html`. |
-| **3 · Check** | Flags doubtful values, reads them again, and you correct what is left. | `1-3-read-and-check` | Double-click `3-manual-checks-reruns-V.4.0.html`. |
+| **3 · Check** | Flags doubtful values, reads them again, and you correct what is left. | `1-3-read-and-check` | Double-click `3-manual-checks-reruns-V.4.1.html`. |
 
 - **Skip step 0** if you already have one picture per label, page or item.
 - **Steps 1 to 3 need a key** from OpenAI or Anthropic (an API key). They charge a small amount per picture. Try 10 pictures first.
-- **Several records on one page** (ledgers, notebooks)? In step 2 set *Records per image* to *Several*, and use the `V.4.1` file for step 3.
+- **Several records on one page** (ledgers, notebooks)? In step 2 set *Records per image* to *Several*, step 3 handles them by itself.
 - **Browser:** any current browser works. Reopening last time's folder in one click needs Chrome or Edge; in Safari and Firefox the normal folder picker opens instead.
 - The instructions to the AI in this version are set up for specimen labels. You can change them for other kinds of text.
 

@@ -57,14 +57,15 @@
 <ol class="steps">
   <li>
     <h3>Download editha</h3>
-    <p><a href="https://github.com/montejo-kovacevich-lab/editha/archive/refs/heads/main.zip">Download the ZIP file</a> and unzip it. Open the folder <span class="f">1-3-read-and-check</span>. It holds the three pages, one for each step.</p>
+    <p><a href="https://github.com/montejo-kovacevich-lab/editha/archive/refs/heads/main.zip">Download the ZIP file</a> and unzip it. Open the folder <span class="f">1-3-read-and-check</span>.</p>
   </li>
   <li>
-    <h3>Double-click a page</h3>
-    <p>It opens in your web browser. Any current browser works; reopening last time's folder or file in one click needs Chrome or Edge, and in Safari and Firefox the normal picker opens instead. Every page has the same header: the numbers 0 to 3 at the top open the other steps in a new tab, and <em>Guide</em> opens this page.</p>
+    <h3>Double-click <span class="f">1-3-read-and-check.html</span></h3>
+    <p>It opens in your web browser with steps 1, 2 and 3 as tabs: click the numbers at the top to switch. Step 2 and step 3 have a button <em>Use the result of step 1</em> (or 2), so you do not have to save and load spreadsheets between steps. <em>Guide</em> opens this page. Any current browser works; reopening last time's folder or file in one click needs Chrome or Edge, and in Safari and Firefox the normal picker opens instead.</p>
+    <p>Each step is also a page of its own, in the folder <span class="f">individual-apps</span>, if you only need one step. Keep <span class="f">1-3-read-and-check.html</span> next to the <span class="f">individual-apps</span> folder.</p>
     <div class="tablewrap">
     <table>
-      <thead><tr><th>Step</th><th>File</th><th>Page title</th></tr></thead>
+      <thead><tr><th>Step</th><th>Page on its own (in <span class="f">individual-apps</span>)</th><th>Page title</th></tr></thead>
       <tbody>
         <tr><td>1</td><td><span class="f">1-transcribe-ocr-V.5.2.html</span></td><td>editha · 1 Transcribe</td></tr>
         <tr><td>2</td><td><span class="f">2-data-structuring-V.3.2.html</span></td><td>editha · 2 Structure</td></tr>
@@ -74,7 +75,7 @@
     </div>
   </li>
 </ol>
-<p class="prose">Keep each page open in its own browser tab, or open them one at a time. Your work in each page is kept in the browser, so closing a tab does not lose paid work.</p>
+<p class="prose">Your work in each step is kept in the browser, so closing a tab does not lose paid work.</p>
 
 <h2 id="key">Get a key for an AI service <span class="j">(API key)</span></h2>
 <p class="prose">The pages read pictures using an AI model from OpenAI (GPT) or Anthropic (Claude). You need an account with at least one of them, and a key for it. The key is a long piece of text that lets the page use your account. The company bills your account for each picture read.</p>
@@ -101,7 +102,7 @@
 </dl>
 
 <h2 id="s1">Step 1 · Transcribe <span class="j">(type up the text; OCR)</span></h2>
-<p class="prose">Page: <span class="f">1-transcribe-ocr-V.5.2.html</span>. Input: a folder of label pictures. Output: a spreadsheet with the columns <span class="f">Specimen.image</span>, <span class="f">Image.name</span>, <span class="f">Segments</span> and <span class="f">Model</span>.</p>
+<p class="prose">Tab 1 in <span class="f">1-3-read-and-check.html</span> (on its own: <span class="f">individual-apps/1-transcribe-ocr-V.5.2.html</span>). Input: a folder of label pictures. Output: a spreadsheet with the columns <span class="f">Specimen.image</span>, <span class="f">Image.name</span>, <span class="f">Segments</span> and <span class="f">Model</span>.</p>
 <p class="prose">The model is asked for an <strong>exact transcription</strong> <span class="j">(diplomatic transcription)</span>: write what is there, with no correcting or tidying. Words it cannot be sure of are marked <span class="f">[?]</span> and unreadable ones <span class="f">[illegible]</span>.</p>
 
 <ol class="steps">
@@ -134,17 +135,17 @@
   </li>
   <li>
     <h3>Save</h3>
-    <p><em>Save transcriptions CSV</em> gives you the spreadsheet for step 2. You can also save the raw replies from the AI, as a zip, and the run info.</p>
+    <p>In <span class="f">1-3-read-and-check.html</span> you can go straight to step 2: it takes this result with one click. <em>Save transcriptions CSV</em> saves the spreadsheet as a file, as a backup or for the page on its own. You can also save the raw replies from the AI, as a zip, and the run info.</p>
   </li>
 </ol>
 
 <h2 id="s2">Step 2 · Structure <span class="j">(sort the text into columns)</span></h2>
-<p class="prose">Page: <span class="f">2-data-structuring-V.3.2.html</span>. Input: the spreadsheet from step 1. Output: a spreadsheet with one column per fact you chose, plus a <span class="f">Tags</span> column listing which facts each label contained. The columns use standard Darwin Core names, so the result is <a href="#gbif">ready for GBIF</a>.</p>
+<p class="prose">Tab 2 in <span class="f">1-3-read-and-check.html</span> (on its own: <span class="f">individual-apps/2-data-structuring-V.3.2.html</span>). Input: the spreadsheet from step 1. Output: a spreadsheet with one column per fact you chose, plus a <span class="f">Tags</span> column listing which facts each label contained. The columns use standard Darwin Core names, so the result is <a href="#gbif">ready for GBIF</a>.</p>
 
 <ol class="steps">
   <li>
     <h3>Model and key, and the spreadsheet</h3>
-    <p>Same model, key, requests-at-once and batch options as step 1. Drop the step 1 spreadsheet onto <em>OCR results</em>, and choose how many labels to do. Try 10 first.</p>
+    <p>Same model, key, requests-at-once and batch options as step 1. Click <em>Use the result of step 1</em> (or drop the step 1 spreadsheet onto <em>OCR results</em>), and choose how many labels to do. Try 10 first.</p>
     <p>Under <em>Records per image</em>, choose <em>One per label</em> (the usual), <em>One per specimen</em> (all labels of a specimen are sent together and you get one row per specimen; in step 3, use the specimen photos as the image folder), or <em>Several</em> for ledger pages (<a href="#ledgers">below</a>).</p>
   </li>
   <li>
@@ -167,12 +168,12 @@
   </li>
   <li>
     <h3>Save</h3>
-    <p><em>Save structured CSV</em> gives you one row per label, ready for step 3. <em>Export run info</em> records the settings.</p>
+    <p>Step 3 takes this result with one click. <em>Save structured CSV</em> saves it as a file, one row per label. <em>Export run info</em> records the settings.</p>
   </li>
 </ol>
 
 <h2 id="s3">Step 3 · Check <span class="j">(manual checks and re-reads)</span></h2>
-<p class="prose">Page: <span class="f">3-manual-checks-reruns-V.4.1.html</span>. Input: the spreadsheet from step 2 and the folder of label pictures. Optionally, the photos of the whole specimens. Output: a corrected spreadsheet and the evidence for how reliable the readings were.</p>
+<p class="prose">Tab 3 in <span class="f">1-3-read-and-check.html</span> (on its own: <span class="f">individual-apps/3-manual-checks-reruns-V.4.1.html</span>). Input: the spreadsheet from step 2 and the folder of label pictures. Optionally, the photos of the whole specimens. Output: a corrected spreadsheet and the evidence for how reliable the readings were.</p>
 <div class="callout prose">
   <strong class="t">Why check?</strong>
   <p>An AI model can read a label wrongly with complete confidence. This step lets you find out how often, for your collection, and fix the mistakes.</p>
@@ -181,11 +182,11 @@
 <ol class="steps">
   <li>
     <h3>Load the spreadsheet and tell the page what each column is</h3>
-    <p>Drop in the step 2 spreadsheet <span class="j">(the parse-1 CSV)</span>. Then say which column holds the label picture name, the specimen, the tags and the transcription. A picture name is normally <span class="f">Image.name</span>.</p>
+    <p>Click <em>Use the result of step 2</em>, or drop in the step 2 spreadsheet <span class="j">(the parse-1 CSV)</span>. Then say which column holds the label picture name, the specimen, the tags and the transcription. A picture name is normally <span class="f">Image.name</span>.</p>
   </li>
   <li>
     <h3>Load the pictures</h3>
-    <p>Drop the folder of label pictures. If you have photos of the whole specimens, drop them too. They are shown next to the label while you check, and are <strong>never sent to the AI</strong>.</p>
+    <p>Click <em>Use the images from step 1</em>, or drop the folder of label pictures. If you have photos of the whole specimens, drop them too. They are shown next to the label while you check, and are <strong>never sent to the AI</strong>.</p>
   </li>
   <li>
     <h3>Choose the columns to check</h3>

@@ -1,6 +1,12 @@
 # Changes
 
-What each version changed, for the Methods. Newest first.
+What each version of steps 1 to 3 (the pages in `1-3-read-and-check`) changed, for the Methods. Newest first.
+
+## 1-3-read-and-check.html: steps 1 to 3 in one page
+
+- `1-3-read-and-check.html` shows the three apps as tabs and loads them from `individual-apps/` (the apps moved there). Nothing is built or copied, and nothing needs installing.
+- The step links 1 to 3 switch tabs. Step 2 has *Use the result of step 1*; step 3 has *Use the result of step 2* and *Use the images from step 1*. These pass the same CSV that *Save* writes, so results are identical to saving and loading by hand.
+- The apps gained only these hooks (at the end of each file), which do nothing when an app is opened on its own. Step 1's CSV is now built in one function used by both *Save* and the hand-over. No change to prompts, models, requests or outputs.
 
 ## Step 1 V.5.2 and step 2 V.3.2
 

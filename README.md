@@ -22,11 +22,12 @@ Inside are two folders, one for each part of editha.
 | Step | What it does | Where | How to start it |
 |---|---|---|---|
 | **0 · Find & crop** *(optional)* | Finds each piece of text in a photo (for example the labels under a pinned specimen) and saves it as its own picture. | `0-find-and-crop` | Install Python once, then double-click the installer in `install_mac` or `install_windows`. [Guide](https://montejo-kovacevich-lab.github.io/editha/label-finder.html) |
-| **1 · Transcribe** | An AI model writes down exactly what each picture says. | `1-3-read-and-check` | Double-click `1-transcribe-ocr-V.5.2.html`. It opens in your browser. [Guide](https://montejo-kovacevich-lab.github.io/editha/label-reader.html) |
-| **2 · Structure** | Sorts the text into columns: date, place, collector and so on. | `1-3-read-and-check` | Double-click `2-data-structuring-V.3.2.html`. |
-| **3 · Check** | Flags doubtful values, reads them again, and you correct what is left. | `1-3-read-and-check` | Double-click `3-manual-checks-reruns-V.4.1.html`. |
+| **1 · Transcribe** | An AI model writes down exactly what each picture says. | `1-3-read-and-check` | Double-click `1-3-read-and-check.html`. It opens in your browser, with steps 1, 2 and 3 as tabs. [Guide](https://montejo-kovacevich-lab.github.io/editha/label-reader.html) |
+| **2 · Structure** | Sorts the text into columns: date, place, collector and so on. | `1-3-read-and-check` | Click **2** at the top, then *Use the result of step 1*. |
+| **3 · Check** | Flags doubtful values, reads them again, and you correct what is left. | `1-3-read-and-check` | Click **3** at the top, then *Use the result of step 2*. |
 
 - **Skip step 0** if you already have one picture per label, page or item.
+- **One step only?** Each step is also a page of its own, in `1-3-read-and-check/individual-apps`. Keep `1-3-read-and-check.html` next to the `individual-apps` folder.
 - **Steps 1 to 3 need a key** from OpenAI or Anthropic (an API key). They charge a small amount per picture. Try 10 pictures first.
 - **Several records on one page** (ledgers, notebooks)? In step 2 set *Records per image* to *Several*, step 3 handles them by itself.
 - **Browser:** any current browser works. Reopening last time's folder in one click needs Chrome or Edge; in Safari and Firefox the normal folder picker opens instead.

@@ -4889,5 +4889,54 @@ document.addEventListener("DOMContentLoaded", init);
   });
 })();
 </script>
+<script>
+/* 1-3-read-and-check.html (steps 1 to 3 in one page) loads this app in a frame and says hello with a message.
+   Then the step links 1-3 switch tabs, and a step can take the previous step's result without saving
+   and loading a file. Opened on its own, the app gets no hello and nothing here changes. */
+let edithaHost = null;              // the 1-3-read-and-check.html window, once it has said hello
+const edithaWaiting = new Map();    // questions sent to 1-3-read-and-check.html that wait for an answer
+/** Ask 1-3-read-and-check.html for what step `from` offers: "result" ({ text, name } of its CSV, or null) or "images" (files). */
+function edithaAsk(what, from) {
+  return new Promise(done => {
+    const id = Math.random().toString(36).slice(2);
+    edithaWaiting.set(id, done);
+    edithaHost.postMessage({ editha: "get", what, from, id }, "*");
+    setTimeout(() => { if (edithaWaiting.delete(id)) done(null); }, 10000);   // no answer: treat as nothing
+  });
+}
+window.addEventListener("message", e => {
+  const m = e.data;
+  // only the page this app is framed in, and only from the same place (same folder on disk, or same site)
+  if (e.source !== window.parent || window.parent === window || !m || typeof m.editha !== "string" || !(location.protocol === "file:" || e.origin === location.origin)) return;
+  if (m.editha === "hello" && !edithaHost) {
+    edithaHost = window.parent;
+    edithaHost.postMessage({ editha: "title", title: document.title }, "*");
+    // the step links 1-3 in the header switch tabs instead of opening a new page
+    document.querySelectorAll(".ed-rail a").forEach(a => {
+      const n = Number(a.querySelector("b")?.textContent);
+      if (n >= 1 && n <= 3) a.addEventListener("click", ev => { ev.preventDefault(); edithaHost.postMessage({ editha: "show", n }, "*"); });
+    });
+    edithaButtons();
+  } else if (m.editha === "give" && edithaHost) {
+    // another step asks for this step's result or images
+    const value = m.what === "images" ? (window.edithaImages?.() || []) : (window.edithaResult?.() || null);
+    edithaHost.postMessage({ editha: "given", id: m.id, value }, "*");
+  } else if (m.editha === "answer" && edithaWaiting.has(m.id)) {
+    edithaWaiting.get(m.id)(m.value); edithaWaiting.delete(m.id);
+  }
+});
+window.edithaResult = () => (Object.values(results).some(r => r.status === "ok") ? { text: buildOutputCsv(), name: "structured_metadata.csv" } : null);
+function edithaButtons() {
+  // under the CSV drop box: take the transcriptions CSV from step 1, as if it had been saved and dropped here
+  const b = Object.assign(document.createElement("button"), { type: "button", className: "tool-btn", id: "btn-use-step1", textContent: "Use the result of step 1" });
+  b.style.marginTop = "8px";
+  b.addEventListener("click", async () => {
+    const r = await edithaAsk("result", 1);
+    if (!r) { showMessage("Step 1 has no transcriptions yet.", "warn"); return; }
+    loadCsvFile(new File([r.text], r.name, { type: "text/csv" }));
+  });
+  document.getElementById("drop-zone").after(b);
+}
+</script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 
 By Christina Panagaki, Bianca Sarcani and Gabriela Montejo-Kovacevich.
 
-**Turn pictures of handwritten and typed text into a spreadsheet you can search, then check the result before you rely on it.** Specimen labels, field notebooks, ledgers, or any other text in an image. No coding needed.
+Turn pictures of handwritten and typed text into a spreadsheet you can search, then check the result before you rely on it. Specimen labels, field notebooks, ledgers, or any other text in an image. No coding needed.
 
 **Step-by-step guides: [montejo-kovacevich-lab.github.io/editha](https://montejo-kovacevich-lab.github.io/editha/)**
 

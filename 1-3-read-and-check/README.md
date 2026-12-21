@@ -23,6 +23,6 @@ Step 2's *Records per image* setting decides what one row is:
 - **One per specimen**: all labels of a specimen are sent in one request and give one row; `Image.name` is the specimen and `Labels` lists its label images. In step 3, choose the folder of whole-specimen photos as the image folder (matched by name). `prompts/structuring-one-per-specimen-NHM.txt` is a prompt written for this mode (NHM London Lepidoptera); load it with *Load prompt*.
 - **Several** (ledger or notebook pages): one row per record, numbered in `Record.no`. Step 3 switches to several-records mode by itself when it sees that column.
 
-What changed in each version is listed in [CHANGES.md](CHANGES.md).
+What changed in each version is listed in [docs/CHANGES.md](../docs/CHANGES.md).
 
 Each app has the same header: the editha logo and the steps 0 to 3, which open the other pages in a new tab (inside `1-3-read-and-check.html` the steps 1 to 3 switch tabs instead). After renaming an app for a new version, change its name in the `APPS` list in `1-3-read-and-check.html`. Each also has a **Simplified mode** and an **Export run info** button (counts, tokens, settings and full prompts, for a methods section).

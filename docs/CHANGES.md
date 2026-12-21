@@ -1,6 +1,6 @@
 # Changes
 
-What each version changed, for the Methods. Newest first.
+What each version of steps 1 to 3 (the pages in `1-3-read-and-check`) changed, for the Methods. Newest first.
 
 ## 1-3-read-and-check.html: steps 1 to 3 in one page
 

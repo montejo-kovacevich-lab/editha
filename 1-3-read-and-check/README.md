@@ -20,4 +20,4 @@ Step 1 gives the first reading of each label (parse 1). Step 3 flags doubtful re
 
 V.3.0 and V.4.0 assume one record per image (a label). For ledger or notebook pages with 8–45 records on each, use **V.3.1** (step 2) and **V.4.1** (step 3). In V.3.1, set **Records per image** to *Several (ledger or notebook pages)*; the default, *One (labels)*, behaves exactly as V.3.0. V.4.1 needs no setting: it switches to several-records mode when the step-2 CSV has a `Record.no` column. Exactly what differs from V.3.0 and V.4.0 is listed in [CHANGES-V.3.1-V.4.1.md](CHANGES-V.3.1-V.4.1.md). Step 1 and step 0 are unchanged.
 
-Each app has the same header: the editha wordmark and the steps 0 to 3, which open the other pages in a new tab. Each also has a **Simplified mode** and an **Export run info** button (counts, tokens, settings and full prompts, for a methods section).
+Each app has the same header: the editha logo and the steps 0 to 3, which open the other pages in a new tab. Each also has a **Simplified mode** and an **Export run info** button (counts, tokens, settings and full prompts, for a methods section).

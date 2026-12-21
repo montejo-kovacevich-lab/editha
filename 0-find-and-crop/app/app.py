@@ -14,7 +14,7 @@ st.set_page_config(
 )
 
 # editha logo at the top of the sidebar, linking to the guides (display only)
-st.logo(str(Path(__file__).resolve().parent / "assets" / "editha-lockup.svg"),
+st.logo(str(Path(__file__).resolve().parent / "assets" / "editha-logo-horizontal.svg"),
         size="large", link="https://montejo-kovacevich-lab.github.io/editha/label-finder.html",
         icon_image=str(Path(__file__).resolve().parent / "assets" / "editha-mark.svg"))
 

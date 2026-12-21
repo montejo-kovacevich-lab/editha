@@ -28,7 +28,8 @@ Inside are two folders, one for each part of editha.
 
 - **Skip step 0** if you already have one picture per label, page or item.
 - **Steps 1 to 3 need a key** from OpenAI or Anthropic (an API key). They charge a small amount per picture. Try 10 pictures first.
-- **Several records on one page** (ledgers, notebooks)? Use the `V.3.1` and `V.4.1` files for steps 2 and 3.
+- **Several records on one page** (ledgers, notebooks)? In step 2 set *Records per image* to *Several*, and use the `V.4.1` file for step 3.
+- **Browser:** any current browser works. Reopening last time's folder in one click needs Chrome or Edge; in Safari and Firefox the normal folder picker opens instead.
 - The instructions to the AI in this version are set up for specimen labels. You can change them for other kinds of text.
 
 ## 3. Your data

@@ -61,16 +61,14 @@
   </li>
   <li>
     <h3>Double-click a page</h3>
-    <p>It opens in your web browser. Every page has the same header: the numbers 0 to 3 at the top open the other steps in a new tab, and <em>Guide</em> opens this page.</p>
+    <p>It opens in your web browser. Any current browser works; reopening last time's folder or file in one click needs Chrome or Edge, and in Safari and Firefox the normal picker opens instead. Every page has the same header: the numbers 0 to 3 at the top open the other steps in a new tab, and <em>Guide</em> opens this page.</p>
     <div class="tablewrap">
     <table>
       <thead><tr><th>Step</th><th>File</th><th>Page title</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td><span class="f">1-transcribe-ocr-V.3.0.html</span></td><td>editha · 1 Transcribe</td></tr>
-        <tr><td>2</td><td><span class="f">2-data-structuring-V.3.0.html</span></td><td>editha · 2 Structure</td></tr>
-        <tr><td>3</td><td><span class="f">3-manual-checks-reruns-V.4.0.html</span></td><td>editha · 3 Check</td></tr>
-        <tr><td>2 (ledgers)</td><td><span class="f">2-data-structuring-V.3.1.html</span></td><td>editha · 2 Structure (several records per image)</td></tr>
-        <tr><td>3 (ledgers)</td><td><span class="f">3-manual-checks-reruns-V.4.1.html</span></td><td>editha · 3 Check (several records per image)</td></tr>
+        <tr><td>1</td><td><span class="f">1-transcribe-ocr-V.5.2.html</span></td><td>editha · 1 Transcribe</td></tr>
+        <tr><td>2</td><td><span class="f">2-data-structuring-V.3.2.html</span></td><td>editha · 2 Structure</td></tr>
+        <tr><td>3</td><td><span class="f">3-manual-checks-reruns-V.4.1.html</span></td><td>editha · 3 Check</td></tr>
       </tbody>
     </table>
     </div>
@@ -103,7 +101,7 @@
 </dl>
 
 <h2 id="s1">Step 1 · Transcribe <span class="j">(type up the text; OCR)</span></h2>
-<p class="prose">Page: <span class="f">1-transcribe-ocr-V.3.0.html</span>. Input: a folder of label pictures. Output: a spreadsheet with the columns <span class="f">Specimen.image</span>, <span class="f">Image.name</span>, <span class="f">Segments</span> and <span class="f">Model</span>.</p>
+<p class="prose">Page: <span class="f">1-transcribe-ocr-V.5.2.html</span>. Input: a folder of label pictures. Output: a spreadsheet with the columns <span class="f">Specimen.image</span>, <span class="f">Image.name</span>, <span class="f">Segments</span> and <span class="f">Model</span>.</p>
 <p class="prose">The model is asked for an <strong>exact transcription</strong> <span class="j">(diplomatic transcription)</span>: write what is there, with no correcting or tidying. Words it cannot be sure of are marked <span class="f">[?]</span> and unreadable ones <span class="f">[illegible]</span>.</p>
 
 <ol class="steps">
@@ -141,12 +139,13 @@
 </ol>
 
 <h2 id="s2">Step 2 · Structure <span class="j">(sort the text into columns)</span></h2>
-<p class="prose">Page: <span class="f">2-data-structuring-V.3.0.html</span>. Input: the spreadsheet from step 1. Output: a spreadsheet with one column per fact you chose, plus a <span class="f">Tags</span> column listing which facts each label contained. The columns use standard Darwin Core names, so the result is <a href="#gbif">ready for GBIF</a>.</p>
+<p class="prose">Page: <span class="f">2-data-structuring-V.3.2.html</span>. Input: the spreadsheet from step 1. Output: a spreadsheet with one column per fact you chose, plus a <span class="f">Tags</span> column listing which facts each label contained. The columns use standard Darwin Core names, so the result is <a href="#gbif">ready for GBIF</a>.</p>
 
 <ol class="steps">
   <li>
     <h3>Model and key, and the spreadsheet</h3>
     <p>Same model, key, requests-at-once and batch options as step 1. Drop the step 1 spreadsheet onto <em>OCR results</em>, and choose how many labels to do. Try 10 first.</p>
+    <p>Under <em>Records per image</em>, choose <em>One per label</em> (the usual), <em>One per specimen</em> (all labels of a specimen are sent together and you get one row per specimen; in step 3, use the specimen photos as the image folder), or <em>Several</em> for ledger pages (<a href="#ledgers">below</a>).</p>
   </li>
   <li>
     <h3>Pick the fields <span class="j">(Darwin Core fields)</span></h3>
@@ -173,7 +172,7 @@
 </ol>
 
 <h2 id="s3">Step 3 · Check <span class="j">(manual checks and re-reads)</span></h2>
-<p class="prose">Page: <span class="f">3-manual-checks-reruns-V.4.0.html</span>. Input: the spreadsheet from step 2 and the folder of label pictures. Optionally, the photos of the whole specimens. Output: a corrected spreadsheet and the evidence for how reliable the readings were.</p>
+<p class="prose">Page: <span class="f">3-manual-checks-reruns-V.4.1.html</span>. Input: the spreadsheet from step 2 and the folder of label pictures. Optionally, the photos of the whole specimens. Output: a corrected spreadsheet and the evidence for how reliable the readings were.</p>
 <div class="callout prose">
   <strong class="t">Why check?</strong>
   <p>An AI model can read a label wrongly with complete confidence. This step lets you find out how often, for your collection, and fix the mistakes.</p>
@@ -264,7 +263,7 @@
 </div>
 
 <h2 id="ledgers">Ledger and notebook pages <span class="j">(several records per image)</span></h2>
-<p class="prose">A specimen label holds one record. A ledger or notebook page holds many, one per line. For those pages, use the versions <span class="f">2-data-structuring-V.3.1.html</span> and <span class="f">3-manual-checks-reruns-V.4.1.html</span>. They behave exactly like V.3.0 and V.4.0 for labels; the new behaviour only switches on when you ask for it. Step 1 is the same.</p>
+<p class="prose">A specimen label holds one record. A ledger or notebook page holds many, one per line. For those pages, set <em>Records per image</em> in step 2 to <em>Several</em>. Steps 1 and 3 are the same pages as for labels.</p>
 <ol class="steps">
   <li>
     <h3>Step 2: set <em>Records per image</em> to <em>Several</em></h3>
@@ -277,7 +276,7 @@
 </ol>
 <div class="callout prose">
   <strong class="t">Keep your files apart</strong>
-  <p>Both versions keep their work in the same browser storage. Do not mix a labels run and a ledger run in one browser profile: use <strong>Start over</strong> between them, or a separate profile.</p>
+  <p>Step 2 keeps one set of results at a time, and step 3 keeps its work in the same browser storage for labels and ledgers. Do not mix a labels run and a ledger run in one browser profile: use <strong>Start over</strong> between them, or a separate profile.</p>
 </div>
 
 <h2 id="gbif">Getting data into GBIF <span class="j">(Global Biodiversity Information Facility)</span></h2>

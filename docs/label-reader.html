@@ -60,12 +60,12 @@
     <p><a href="https://github.com/montejo-kovacevich-lab/editha/archive/refs/heads/main.zip">Download the ZIP file</a> and unzip it. Open the folder <span class="f">1-3-read-and-check</span>.</p>
   </li>
   <li>
-    <h3>Double-click <span class="f">editha.html</span></h3>
+    <h3>Double-click <span class="f">1-3-read-and-check.html</span></h3>
     <p>It opens in your web browser with steps 1, 2 and 3 as tabs: click the numbers at the top to switch. Step 2 and step 3 have a button <em>Use the result of step 1</em> (or 2), so you do not have to save and load spreadsheets between steps. <em>Guide</em> opens this page. Any current browser works; reopening last time's folder or file in one click needs Chrome or Edge, and in Safari and Firefox the normal picker opens instead.</p>
-    <p>Each step is also a page of its own, in the folder <span class="f">apps</span>, if you only need one step. Keep <span class="f">editha.html</span> next to the <span class="f">apps</span> folder.</p>
+    <p>Each step is also a page of its own, in the folder <span class="f">individual-apps</span>, if you only need one step. Keep <span class="f">1-3-read-and-check.html</span> next to the <span class="f">individual-apps</span> folder.</p>
     <div class="tablewrap">
     <table>
-      <thead><tr><th>Step</th><th>Page on its own (in <span class="f">apps</span>)</th><th>Page title</th></tr></thead>
+      <thead><tr><th>Step</th><th>Page on its own (in <span class="f">individual-apps</span>)</th><th>Page title</th></tr></thead>
       <tbody>
         <tr><td>1</td><td><span class="f">1-transcribe-ocr-V.5.2.html</span></td><td>editha · 1 Transcribe</td></tr>
         <tr><td>2</td><td><span class="f">2-data-structuring-V.3.2.html</span></td><td>editha · 2 Structure</td></tr>
@@ -102,7 +102,7 @@
 </dl>
 
 <h2 id="s1">Step 1 · Transcribe <span class="j">(type up the text; OCR)</span></h2>
-<p class="prose">Tab 1 in <span class="f">editha.html</span> (on its own: <span class="f">apps/1-transcribe-ocr-V.5.2.html</span>). Input: a folder of label pictures. Output: a spreadsheet with the columns <span class="f">Specimen.image</span>, <span class="f">Image.name</span>, <span class="f">Segments</span> and <span class="f">Model</span>.</p>
+<p class="prose">Tab 1 in <span class="f">1-3-read-and-check.html</span> (on its own: <span class="f">individual-apps/1-transcribe-ocr-V.5.2.html</span>). Input: a folder of label pictures. Output: a spreadsheet with the columns <span class="f">Specimen.image</span>, <span class="f">Image.name</span>, <span class="f">Segments</span> and <span class="f">Model</span>.</p>
 <p class="prose">The model is asked for an <strong>exact transcription</strong> <span class="j">(diplomatic transcription)</span>: write what is there, with no correcting or tidying. Words it cannot be sure of are marked <span class="f">[?]</span> and unreadable ones <span class="f">[illegible]</span>.</p>
 
 <ol class="steps">
@@ -140,7 +140,7 @@
 </ol>
 
 <h2 id="s2">Step 2 · Structure <span class="j">(sort the text into columns)</span></h2>
-<p class="prose">Tab 2 in <span class="f">editha.html</span> (on its own: <span class="f">apps/2-data-structuring-V.3.2.html</span>). Input: the spreadsheet from step 1. Output: a spreadsheet with one column per fact you chose, plus a <span class="f">Tags</span> column listing which facts each label contained. The columns use standard Darwin Core names, so the result is <a href="#gbif">ready for GBIF</a>.</p>
+<p class="prose">Tab 2 in <span class="f">1-3-read-and-check.html</span> (on its own: <span class="f">individual-apps/2-data-structuring-V.3.2.html</span>). Input: the spreadsheet from step 1. Output: a spreadsheet with one column per fact you chose, plus a <span class="f">Tags</span> column listing which facts each label contained. The columns use standard Darwin Core names, so the result is <a href="#gbif">ready for GBIF</a>.</p>
 
 <ol class="steps">
   <li>
@@ -173,7 +173,7 @@
 </ol>
 
 <h2 id="s3">Step 3 · Check <span class="j">(manual checks and re-reads)</span></h2>
-<p class="prose">Tab 3 in <span class="f">editha.html</span> (on its own: <span class="f">apps/3-manual-checks-reruns-V.4.1.html</span>). Input: the spreadsheet from step 2 and the folder of label pictures. Optionally, the photos of the whole specimens. Output: a corrected spreadsheet and the evidence for how reliable the readings were.</p>
+<p class="prose">Tab 3 in <span class="f">1-3-read-and-check.html</span> (on its own: <span class="f">individual-apps/3-manual-checks-reruns-V.4.1.html</span>). Input: the spreadsheet from step 2 and the folder of label pictures. Optionally, the photos of the whole specimens. Output: a corrected spreadsheet and the evidence for how reliable the readings were.</p>
 <div class="callout prose">
   <strong class="t">Why check?</strong>
   <p>An AI model can read a label wrongly with complete confidence. This step lets you find out how often, for your collection, and fix the mistakes.</p>

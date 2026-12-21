@@ -2,14 +2,14 @@
 
 Steps 1 to 3 of [*editha*](../README.md). Step-by-step instructions: [Read & check guide](https://montejo-kovacevich-lab.github.io/editha/label-reader.html).
 
-The museum specimen label version of the three steps that use an AI model (a vision LLM). They are three standalone single-file HTML apps in `apps/`. `editha.html` shows all three as tabs in one page and passes each step's result to the next (*Use the result of step N*), so you do not have to save and load CSVs between steps; it loads the apps from `apps/`, so keep the two together. Nothing needs installing or building. Open a file in your browser, drop in images or CSVs, paste an API key. All API calls go directly from the page to OpenAI or Anthropic; nothing is uploaded anywhere else. Results, prompts and settings are kept in the browser (localStorage) until you click **Start over**.
+The museum specimen label version of the three steps that use an AI model (a vision LLM). They are three standalone single-file HTML apps in `individual-apps/`. `1-3-read-and-check.html` shows all three as tabs in one page and passes each step's result to the next (*Use the result of step N*), so you do not have to save and load CSVs between steps; it loads the apps from `individual-apps/`, so keep the two together. Nothing needs installing or building. Open a file in your browser, drop in images or CSVs, paste an API key. All API calls go directly from the page to OpenAI or Anthropic; nothing is uploaded anywhere else. Results, prompts and settings are kept in the browser (localStorage) until you click **Start over**.
 
 | File | Step | Input | Output |
 |---|---|---|---|
-| `editha.html` | 1 to 3 | | Steps 1, 2 and 3 as tabs in one page (the three apps below) |
-| `apps/1-transcribe-ocr-V.5.2.html` | 1. Transcribe | Folder of label images (the crops from [step 0](../0-find-and-crop/), or images you already have) | CSV: `Specimen.image, Image.name, Segments, Model, Original.px, Sent.px` |
-| `apps/2-data-structuring-V.3.2.html` | 2. Structure | Step 1 CSV | Darwin Core CSV plus `Model` and `Tags` columns. *Records per image* sets the rows: one per label, one per specimen (all its labels sent together; adds `Labels`), or several per page (ledgers; adds `Record.no`) |
-| `apps/3-manual-checks-reruns-V.4.1.html` | 3. Check | Step 2 CSV, folder of crops (or page images, or specimen photos), optional specimen photos | Checked CSV (*Save checked CSV*), Parse 2/3 CSVs, comparison CSV, run info. One row per record when the CSV has `Record.no` |
+| `1-3-read-and-check.html` | 1 to 3 | | Steps 1, 2 and 3 as tabs in one page (the three apps below) |
+| `individual-apps/1-transcribe-ocr-V.5.2.html` | 1. Transcribe | Folder of label images (the crops from [step 0](../0-find-and-crop/), or images you already have) | CSV: `Specimen.image, Image.name, Segments, Model, Original.px, Sent.px` |
+| `individual-apps/2-data-structuring-V.3.2.html` | 2. Structure | Step 1 CSV | Darwin Core CSV plus `Model` and `Tags` columns. *Records per image* sets the rows: one per label, one per specimen (all its labels sent together; adds `Labels`), or several per page (ledgers; adds `Record.no`) |
+| `individual-apps/3-manual-checks-reruns-V.4.1.html` | 3. Check | Step 2 CSV, folder of crops (or page images, or specimen photos), optional specimen photos | Checked CSV (*Save checked CSV*), Parse 2/3 CSVs, comparison CSV, run info. One row per record when the CSV has `Record.no` |
 
 Step 1 gives the first reading of each label (parse 1). Step 3 flags doubtful records, re-reads them from the image (parses 2 and 3), reports how often the readings agree, and lets you correct what is left by hand.
 
@@ -25,4 +25,4 @@ Step 2's *Records per image* setting decides what one row is:
 
 What changed in each version is listed in [CHANGES.md](CHANGES.md).
 
-Each app has the same header: the editha logo and the steps 0 to 3, which open the other pages in a new tab (inside `editha.html` the steps 1 to 3 switch tabs instead). After renaming an app for a new version, change its name in the `APPS` list in `editha.html`. Each also has a **Simplified mode** and an **Export run info** button (counts, tokens, settings and full prompts, for a methods section).
+Each app has the same header: the editha logo and the steps 0 to 3, which open the other pages in a new tab (inside `1-3-read-and-check.html` the steps 1 to 3 switch tabs instead). After renaming an app for a new version, change its name in the `APPS` list in `1-3-read-and-check.html`. Each also has a **Simplified mode** and an **Export run info** button (counts, tokens, settings and full prompts, for a methods section).

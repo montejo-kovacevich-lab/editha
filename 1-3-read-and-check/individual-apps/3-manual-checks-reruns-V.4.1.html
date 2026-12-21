@@ -4894,12 +4894,12 @@ init();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
-/* editha.html (steps 1 to 3 in one page) loads this app in a frame and says hello with a message.
+/* 1-3-read-and-check.html (steps 1 to 3 in one page) loads this app in a frame and says hello with a message.
    Then the step links 1-3 switch tabs, and a step can take the previous step's result without saving
    and loading a file. Opened on its own, the app gets no hello and nothing here changes. */
-let edithaHost = null;              // the editha.html window, once it has said hello
-const edithaWaiting = new Map();    // questions sent to editha.html that wait for an answer
-/** Ask editha.html for what step `from` offers: "result" ({ text, name } of its CSV, or null) or "images" (files). */
+let edithaHost = null;              // the 1-3-read-and-check.html window, once it has said hello
+const edithaWaiting = new Map();    // questions sent to 1-3-read-and-check.html that wait for an answer
+/** Ask 1-3-read-and-check.html for what step `from` offers: "result" ({ text, name } of its CSV, or null) or "images" (files). */
 function edithaAsk(what, from) {
   return new Promise(done => {
     const id = Math.random().toString(36).slice(2);
